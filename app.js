@@ -261,6 +261,7 @@ document.addEventListener("click", e => {
    double-click (double-tap) zooms in on that spot, drag to move around */
 const lbView = document.getElementById("lb-view"), lbImg = document.getElementById("lb-img");
 const ZOOMS = [1, 1.5, 2, 3, 4];
+const phoneLb = window.matchMedia("(max-width: 640px)");
 let zoom = 1;
 function setZoom(z, cx, cy){
   const prev = zoom;
@@ -273,17 +274,24 @@ function setZoom(z, cx, cy){
   if (!lbImg.naturalWidth) return;
   // size the picture ourselves: "fit" = the whole screenshot inside the box
   const r = lbView.getBoundingClientRect();
+  // phones: the box is only as tall as the picture needs (no big empty box),
+  // up to the room left on screen, and grows as you zoom in
+  const phone = phoneLb.matches;
+  const boxH = phone ? (parseFloat(getComputedStyle(lbView).maxHeight) || r.height) : r.height;
+  if (!phone) lbView.style.height = "";
   if (zoom === 1){
-    const fit1 = Math.min(r.width / lbImg.naturalWidth, r.height / lbImg.naturalHeight);
+    const fit1 = Math.min(r.width / lbImg.naturalWidth, boxH / lbImg.naturalHeight);
     lbImg.style.width = Math.round(lbImg.naturalWidth * fit1) + "px";
     lbImg.style.height = Math.round(lbImg.naturalHeight * fit1) + "px";
+    if (phone) lbView.style.height = Math.round(lbImg.naturalHeight * fit1) + "px";
     lbView.scrollTop = lbView.scrollLeft = 0;
     return;
   }
+  if (phone) lbView.style.height = Math.round(Math.min(boxH, lbImg.naturalHeight * Math.min(r.width / lbImg.naturalWidth, boxH / lbImg.naturalHeight) * zoom)) + "px";
   // keep the point under (cx, cy) — or the middle — in place while zooming
   const px = cx == null ? r.width / 2 : cx - r.left, py = cy == null ? r.height / 2 : cy - r.top;
   const fx = (lbView.scrollLeft + px) / Math.max(1, lbView.scrollWidth), fy = (lbView.scrollTop + py) / Math.max(1, lbView.scrollHeight);
-  const fit = Math.min(r.width / lbImg.naturalWidth, r.height / lbImg.naturalHeight);
+  const fit = Math.min(r.width / lbImg.naturalWidth, boxH / lbImg.naturalHeight);
   lbImg.style.width = Math.round(lbImg.naturalWidth * fit * zoom) + "px";
   lbImg.style.height = Math.round(lbImg.naturalHeight * fit * zoom) + "px";
   if (prev === 1){ lbView.scrollLeft = fx * lbView.scrollWidth - px; lbView.scrollTop = fy * lbView.scrollHeight - py; return; }
@@ -331,6 +339,27 @@ lbView.addEventListener("pointermove", e => {
 });
 const endDrag = () => { drag = null; lbView.classList.remove("dragging"); };
 lbView.addEventListener("pointerup", endDrag); lbView.addEventListener("pointercancel", endDrag);
+/* phones: pinch with two fingers to zoom; at 100%, swipe left / right
+   for the next / previous screenshot */
+let pinch = null, swipe = null;
+const tDist = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+lbView.addEventListener("touchstart", e => {
+  if (e.touches.length === 2){ pinch = { d: tDist(e.touches), z: zoom }; swipe = null; }
+  else if (e.touches.length === 1 && zoom === 1) swipe = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+}, { passive: true });
+lbView.addEventListener("touchmove", e => {
+  if (!pinch || e.touches.length !== 2) return;
+  e.preventDefault();
+  const mx = (e.touches[0].clientX + e.touches[1].clientX) / 2, my = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+  setZoom(pinch.z * tDist(e.touches) / pinch.d, mx, my);
+}, { passive: false });
+lbView.addEventListener("touchend", e => {
+  if (e.touches.length < 2) pinch = null;
+  if (!swipe || zoom !== 1 || e.touches.length) { swipe = null; return; }
+  const dx = e.changedTouches[0].clientX - swipe.x, dy = e.changedTouches[0].clientY - swipe.y;
+  swipe = null;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) document.getElementById(dx < 0 ? "lb-next" : "lb-prev").click();
+});
 document.getElementById("lb-prev").addEventListener("click", () => { lbIdx = (lbIdx + lbShots.length - 1) % lbShots.length; showShot(); });
 document.getElementById("lb-next").addEventListener("click", () => { lbIdx = (lbIdx + 1) % lbShots.length; showShot(); });
 document.getElementById("lb-close").addEventListener("click", () => { lb.hidden = true; });

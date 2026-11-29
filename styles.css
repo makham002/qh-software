@@ -224,6 +224,19 @@ footer .wrap{padding-block:28px;display:flex;justify-content:space-between;align
 .lb-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .lb-cap{font-size:14px;color:var(--muted)}
 .lb-nav{display:flex;justify-content:space-between;gap:12px}
+/* phones: tools on one row, caption under them at full width, picture box
+   only as tall as the picture, Previous / Next right under it */
+@media (max-width:640px){
+  #lightbox{padding:8px;align-items:center}
+  .lb{padding:12px;gap:10px;max-height:calc(100dvh - 16px);grid-template-rows:auto auto auto}
+  .lb-top{flex-wrap:wrap;gap:8px}
+  .lb-tools{margin-left:auto}
+  .lb-cap{order:2;flex-basis:100%;font-size:13px;line-height:1.45}
+  .lb-view{height:auto;max-height:calc(100dvh - 210px);min-height:120px;touch-action:pan-x pan-y}
+  .lb-view:not(.zoomed){display:block}
+  .lb-view:not(.zoomed) img{margin:0 auto;display:block}
+  .lb-nav .btn{flex:1;justify-content:center;padding-block:10px}
+}
 @media (max-width:880px){.card.wide{grid-template-columns:1fr}}
 .card.wide ~ .soon{grid-column:1/-1;min-height:0;padding:18px}
 
