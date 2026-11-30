@@ -12,25 +12,31 @@ const CATEGORIES = [
       { name: "Tailors", icon: "/img/tailors-icon.svg", price: 10000, priceNote: "Lifetime access",
         review: "https://g.page/r/CXBnrS7RdWSeEBM/review",
         tags: ["Windows desktop", "Works fully offline", "Urdu interface"],
-        desc: "Complete shop management for tailors, in Urdu. Keep every customer's measurements, track each order from booking to delivery, and see the day's earnings at a glance.",
+        desc: "Complete shop management for tailors, in Urdu. Keep every customer's measurements, track each order from booking to delivery, pay your karegars every Thursday and know who still owes you money.",
         features: [
           "Customer management: add, search and track all customers",
           "Order tracking: order number, karegar, delivery date and status (pending, ready, delivered)",
           "Full suit measurements with tabs for Qameez/Shalwar, Coat and Waistcoat",
+          "Measurements by voice: speak while you measure (Urdu, Punjabi, Pashto or English) and the form fills itself",
           "AI measurement scan: photograph a handwritten slip and the measurements fill in automatically",
+          "Karegar and cutter hisaab: suits made each week, advances, Thursday payment and a receipt on WhatsApp",
+          "Udhaar khata: who owes you money, part payments and polite WhatsApp reminders",
           "WhatsApp notifications: tell customers their order is ready in one click",
           "Printable order receipt for every customer",
           "Dashboard with daily stats, pending orders and revenue",
-          "Automatic weekly backup of all your data",
+          "Weekly cloud backup to QH Soft, plus a backup on your own computer",
+          "Type Urdu with a normal English keyboard, with clear Nastaliq writing",
+          "Switching from old software? Your old customers and measurements can be moved over",
           "Syncs with the Tailors Android app, so your phone has the same customers and orders",
           "Offline license, locked to your computer"
         ],
         shots: [
           { src: "/img/tailors-dashboard.webp", caption: "Dashboard: customers, orders, ready and pending, earnings" },
+          { src: "/img/tailors-voice.webp", caption: "Speak the measurements: the boxes fill in by themselves (yellow = filled by voice)" },
+          { src: "/img/tailors-karegar.webp", caption: "Karegar hisaab: suits this week, advance and Thursday payment" },
+          { src: "/img/tailors-udhaar.webp", caption: "Udhaar khata with WhatsApp reminders" },
           { src: "/img/tailors-orders.webp", caption: "All orders with karegar, dates, status and balance" },
-          { src: "/img/tailors-measurements.webp", caption: "Measurements with Qameez/Shalwar, Coat and Waistcoat tabs, plus AI scan" },
-          { src: "/img/tailors-customers.webp", caption: "Search customers by name or mobile number" },
-          { src: "/img/tailors-backup.webp", caption: "Automatic weekly backup and Excel export" }
+          { src: "/img/tailors-backup.webp", caption: "Weekly cloud backup, backup on your computer and Excel export" }
         ] }
     ]
   },
@@ -39,27 +45,31 @@ const CATEGORIES = [
     blurb: "Android apps. Download the app here; your license key arrives on WhatsApp after payment.",
     products: [
       { name: "Tailors for Android", icon: "/img/tailors-android-icon.svg", price: 5000, priceNote: "Lifetime access",
-        addon: { name: "AI photo-fill", price: 200, per: "month", note: "optional" },
+        addon: { name: "AI photo + voice fill", price: 200, per: "month", note: "optional" },
         phone: true,
         // To release a new version: replace /downloads/tailors-android.apk (same file name)
         download: { href: "/downloads/tailors-android.apk", id: "tailors-android", label: "Download app (APK)" },
         tags: ["Android phone", "Urdu interface", "Syncs with Tailors for Windows"],
-        desc: "The Tailors shop app on your phone, in Urdu. Take a customer's measurements at the counter, check an order from anywhere, and send the receipt on WhatsApp.",
+        desc: "The Tailors shop app on your phone, in Urdu. Speak the measurements while you measure, check an order from anywhere, pay your karegars and send receipts on WhatsApp.",
         features: [
           "Customers with photos, search by name or mobile number",
           "Orders from booking to delivery: karegar, dates, status and balance",
           "Full suit measurements for Qameez/Shalwar, Coat and Waistcoat",
-          "AI photo-fill: photograph a handwritten slip and the measurements fill in (Rs 200 a month, optional)",
+          "Measurements by voice: speak while you measure and the form fills itself (part of the AI pack)",
+          "AI photo-fill: photograph a handwritten slip and the measurements fill in (part of the AI pack)",
+          "Karegar and cutter hisaab: weekly suits, advances, Thursday payment and a receipt picture on WhatsApp",
+          "Udhaar khata: who owes you money, part payments and WhatsApp reminders",
           "Receipt sent as a picture on WhatsApp",
-          "Links to your shop's Windows PC: customers and orders stay the same on both",
-          "Use it on its own too, with a backup file you can keep on WhatsApp or Google Drive",
+          "Links to your shop's Windows PC: customers, orders, karegars and udhaar stay the same on both",
+          "Use it on its own too, with an automatic weekly cloud backup",
           "License locked to your phone"
         ],
         shots: [
           { src: "/img/tailors-android-dashboard.webp", caption: "Dashboard: customers, orders, ready and pending, earnings" },
-          { src: "/img/tailors-android-measurements.webp", caption: "Measurements, with AI photo-fill from a slip" },
+          { src: "/img/tailors-android-voice.webp", caption: "Speak the measurements: the boxes fill in by themselves" },
           { src: "/img/tailors-android-styles.webp", caption: "Collar, cuff, pockets, daman and other style choices" },
-          { src: "/img/tailors-android-customer.webp", caption: "A customer's details and orders" },
+          { src: "/img/tailors-android-karegar.webp", caption: "Karegar hisaab: suits, advance and Thursday payment" },
+          { src: "/img/tailors-android-udhaar.webp", caption: "Udhaar khata with WhatsApp reminders" },
           { src: "/img/tailors-android-orders.webp", caption: "All orders with karegar, dates and status" }
         ] }
     ]
