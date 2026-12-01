@@ -9,7 +9,7 @@ const CATEGORIES = [
     id: "windows", name: "Windows software", short: "Windows",
     blurb: "Desktop software for Windows 10 and 11. Pay once for lifetime access.",
     products: [
-      { name: "Tailors", icon: "/img/tailors-icon.svg", price: 10000, priceNote: "Lifetime access",
+      { name: "Tailors", icon: "/img/tailors-icon.svg", price: 10000, priceNote: "Lifetime access", monthly: 400,
         review: "https://g.page/r/CXBnrS7RdWSeEBM/review",
         tags: ["Windows desktop", "Works fully offline", "Urdu interface"],
         desc: "Complete shop management for tailors, in Urdu. Keep every customer's measurements, track each order from booking to delivery, pay your karegars every Thursday and know who still owes you money.",
@@ -44,7 +44,7 @@ const CATEGORIES = [
     id: "mobile", name: "Mobile software", short: "Mobile",
     blurb: "Android apps. Download the app here; your license key arrives on WhatsApp after payment.",
     products: [
-      { name: "Tailors for Android", icon: "/img/tailors-android-icon.svg", price: 5000, priceNote: "Lifetime access",
+      { name: "Tailors for Android", icon: "/img/tailors-android-icon.svg", price: 5000, priceNote: "Lifetime access", monthly: 400,
         addon: { name: "AI photo + voice fill", price: 200, per: "month", note: "optional" },
         phone: true,
         // To release a new version: replace /downloads/tailors-android.apk (same file name)
@@ -123,7 +123,7 @@ function render(){
           <p class="tiny-muted">Tap a screenshot to enlarge. Customer details are blurred.</p>
         </div>` : ""}
         <div class="card-info">
-        <div class="card-top"><div class="icon${p.icon ? " img" : ""}">${p.icon ? `<img src="${esc(p.icon)}" width="48" height="48" alt="">` : esc(p.name[0])}</div><span class="price">${rs(p.price)}</span></div>${p.priceNote ? `<span class="label">${esc(p.priceNote)}</span>` : ""}${p.addon ? `<span class="addon">+ ${esc(p.addon.name)}: ${rs(p.addon.price)} a ${esc(p.addon.per)}${p.addon.note ? ` (${esc(p.addon.note)})` : ""}</span>` : ""}
+        <div class="card-top"><div class="icon${p.icon ? " img" : ""}">${p.icon ? `<img src="${esc(p.icon)}" width="48" height="48" alt="">` : esc(p.name[0])}</div><span class="price">${rs(p.price)}</span></div>${p.priceNote ? `<span class="label">${esc(p.priceNote)}</span>` : ""}${p.monthly ? `<span class="addon">or ${rs(p.monthly)} a month</span>` : ""}${p.addon ? `<span class="addon">+ ${esc(p.addon.name)}: ${rs(p.addon.price)} a ${esc(p.addon.per)}${p.addon.note ? ` (${esc(p.addon.note)})` : ""}</span>` : ""}
         <div><h3>${esc(p.name)}</h3><p class="desc">${esc(p.desc)}</p></div>
         <ul class="feats">${p.features.map(f => `<li>${esc(f)}</li>`).join("")}</ul>
         <div class="meta">${[...(p.tags || []), p.platform, p.version, p.size].filter(Boolean).map(x => `<span class="chip">${esc(x)}</span>`).join("")}</div>
@@ -185,13 +185,24 @@ if (due){
 
 /* checkout dialog */
 const overlay = document.getElementById("overlay");
-let current = null;
+let current = null, plan = "life", payIdx = 0;
+const amount = () => (plan === "month" && current.monthly ? current.monthly : current.price);
+function showPrice(){
+  document.getElementById("dlg-price").textContent = rs(amount()) + (plan === "month" ? " a month" : "");
+}
 function openBuy(ci, pi){
   const cat = CATEGORIES[ci], p = cat.products[pi];
-  current = p;
+  current = p; plan = "life"; payIdx = 0;
   document.getElementById("dlg-cat").textContent = cat.name;
   document.getElementById("dlg-title").textContent = p.name;
-  document.getElementById("dlg-price").textContent = rs(p.price);
+  const plans = document.getElementById("plans");
+  plans.hidden = !p.monthly;
+  plans.innerHTML = p.monthly ? `
+    <label class="method" for="plan-life"><input type="radio" name="plan" id="plan-life" value="life" checked>
+    <span><b>Lifetime: ${rs(p.price)}</b><small>Pay once, use it for good</small></span></label>
+    <label class="method" for="plan-month"><input type="radio" name="plan" id="plan-month" value="month">
+    <span><b>Monthly: ${rs(p.monthly)}</b><small>Pay each month, stop any time</small></span></label>` : "";
+  showPrice();
   document.getElementById("methods").innerHTML = PAY.map((m,i) => `
     <label class="method" for="pm-${m.id}"><input type="radio" name="pm" id="pm-${m.id}" value="${i}" ${i===0?"checked":""}>
     <span><b>${m.name}</b><small>${m.note}</small></span></label>`).join("");
@@ -201,9 +212,10 @@ function openBuy(ci, pi){
   document.getElementById("dlg-close").focus();
 }
 function showPayTo(i){
+  payIdx = i;
   const m = PAY[i];
   const addon = current.addon ? `<span class="tiny-muted">Want ${esc(current.addon.name)} too? Add ${rs(current.addon.price)} for each ${esc(current.addon.per)} and say so on WhatsApp.</span>` : "";
-  document.getElementById("payto").innerHTML = `<span class="label">Send ${rs(current.price)} to</span><span class="mono">${esc(m.to)}</span><span class="tiny-muted">Name on account: Qazi Hussain Shah</span>${addon}`;
+  document.getElementById("payto").innerHTML = `<span class="label">Send ${rs(amount())}${plan === "month" ? " (first month)" : ""} to</span><span class="mono">${esc(m.to)}</span><span class="tiny-muted">Name on account: Qazi Hussain Shah</span>${addon}`;
 }
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-buy]");
@@ -216,13 +228,14 @@ document.addEventListener("click", e => {
   }
 });
 document.getElementById("methods").addEventListener("change", e => showPayTo(Number(e.target.value)));
+document.getElementById("plans").addEventListener("change", e => { plan = e.target.value; showPrice(); showPayTo(payIdx); });
 function closeDlg(){ overlay.hidden = true; }
 document.getElementById("dlg-close").addEventListener("click", closeDlg);
 overlay.addEventListener("click", e => { if (e.target === overlay) closeDlg(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !overlay.hidden) closeDlg(); });
 document.getElementById("dlg-done").addEventListener("click", () => {
   const m = document.getElementById("dlg-msg");
-  m.textContent = "Send your receipt for " + current.name + (CONTACT.whatsapp ? " on WhatsApp to " + CONTACT.whatsapp + " or" : "") + " by email to " + CONTACT.email + ".";
+  m.textContent = "Send your receipt for " + current.name + (current.monthly ? (plan === "month" ? " (monthly)" : " (lifetime)") : "") + (CONTACT.whatsapp ? " on WhatsApp to " + CONTACT.whatsapp + " or" : "") + " by email to " + CONTACT.email + ".";
   m.hidden = false;
 });
 
