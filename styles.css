@@ -310,3 +310,15 @@ footer a{color:var(--muted)}
 .msg-head{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline}
 .msg-body{white-space:pre-wrap;overflow-wrap:anywhere}
 .msg-reply{display:flex;flex-wrap:wrap;gap:8px}
+
+/* Privacy policy page */
+.policy .wrap{padding-block:36px 56px;max-width:760px}
+.policy h1{font-size:clamp(32px,5vw,48px);font-weight:800;letter-spacing:-.02em;margin-top:8px}
+.policy h2{font-size:22px;margin-top:30px;margin-bottom:8px}
+.policy p,.policy li{font-size:16px;line-height:1.65;color:var(--ink)}
+.policy ul,.policy ol{padding-inline-start:22px;display:grid;gap:8px}
+.policy .policy-date{color:var(--muted);font-size:14px;margin-bottom:14px}
+.policy-ur{margin-top:40px;padding-top:24px;border-top:1px solid var(--line);font-family:"Noto Nastaliq Urdu",var(--body)}
+.policy-ur h2{font-family:"Noto Nastaliq Urdu",var(--display);line-height:1.9;letter-spacing:0}
+.policy-ur li,.policy-ur p{line-height:2.2}
+.policy-ur [lang="en"]{font-family:var(--body)}
