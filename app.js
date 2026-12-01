@@ -95,7 +95,7 @@ const BOOKS = [
     tags: ["English + Urdu", "184 pages", "PDF · 4.0 MB"] }
 ];
 
-const CONTACT = { whatsapp: "0326 9195680" };
+const CONTACT = { whatsapp: "0326 9195680", email: "makham002@gmail.com" };
 
 const PAY = [
   { id:"jazzcash", name:"JazzCash", note:"Mobile wallet transfer", to:"JazzCash · 0326 9195680" },
@@ -235,7 +235,7 @@ overlay.addEventListener("click", e => { if (e.target === overlay) closeDlg(); }
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !overlay.hidden) closeDlg(); });
 document.getElementById("dlg-done").addEventListener("click", () => {
   const m = document.getElementById("dlg-msg");
-  m.textContent = "Send your receipt for " + current.name + (current.monthly ? (plan === "month" ? " (monthly)" : " (lifetime)") : "") + " on WhatsApp to " + CONTACT.whatsapp + ".";
+  m.textContent = "Send your receipt for " + current.name + (current.monthly ? (plan === "month" ? " (monthly)" : " (lifetime)") : "") + (CONTACT.whatsapp ? " on WhatsApp to " + CONTACT.whatsapp + " or" : "") + " by email to " + CONTACT.email + ".";
   m.hidden = false;
 });
 
