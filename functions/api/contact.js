@@ -1,5 +1,7 @@
 // POST /api/contact  -> saves a contact-form message in D1 (binding DB).
 // Read the messages at https://qazisoft.com/inbox (needs the INBOX_KEY secret).
+// A copy is also emailed to qhsoft.support@gmail.com through the license server
+// (needs the secret NOTIFY_KEY, the same value as on the qh-license-server Worker).
 
 export async function ensureMessages(db) {
   await db.batch([
@@ -18,7 +20,9 @@ async function sha256(text) {
   return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("").slice(0, 32);
 }
 
-export async function onRequestPost({ request, env }) {
+const NOTIFY_URL = "https://qh-license-server.makham002.workers.dev/api/notify-contact";
+
+export async function onRequestPost({ request, env, waitUntil }) {
   if (!env.DB) return json({ ok: false, error: "Messages can't be received right now." }, 503);
   const origin = request.headers.get("Origin");
   if (origin && new URL(origin).host !== new URL(request.url).host) return json({ ok: false }, 403);
@@ -45,6 +49,14 @@ export async function onRequestPost({ request, env }) {
     if (n >= 5) return json({ ok: false, error: "You've sent several messages today." }, 429);
     await env.DB.prepare("INSERT INTO messages (created, name, phone, email, topic, message, visitor) VALUES (?, ?, ?, ?, ?, ?, ?)")
       .bind(now, name, phone, email, topic, message, visitor).run();
+    // Email a copy (in the background; the visitor never waits for it)
+    if (env.NOTIFY_KEY) {
+      waitUntil(fetch(NOTIFY_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Notify-Key": env.NOTIFY_KEY },
+        body: JSON.stringify({ name, phone, email, topic, message })
+      }).catch(() => {}));
+    }
     return json({ ok: true });
   } catch {
     return json({ ok: false }, 500);
