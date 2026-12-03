@@ -33,3 +33,17 @@ To read messages, open https://qazisoft.com/inbox and enter the inbox key.
 Set the key once: Workers & Pages > this Pages project > Settings >
 Variables and Secrets > Add, type Secret, name `INBOX_KEY`, any long password.
 Then redeploy.
+
+## Big downloads (R2: downloads.qazisoft.com)
+Cloudflare Pages refuses files over 25 MiB, so large builds (Pip & The Whispering
+Woods for Windows and Android) live in the R2 bucket `qh-soft-downloads`, connected
+to the custom domain `downloads.qazisoft.com`.
+
+Site links keep the form `/downloads/<file>`. `functions/downloads/[file].js`
+counts the download, then serves the file from this repo if it is here
+(e.g. `tailors-android.apk`) or redirects to `https://downloads.qazisoft.com/<file>`.
+File names must be lowercase letters, digits and dashes, ending in `.apk`, `.zip` or `.exe`.
+
+Pip release files in the bucket (uploaded by the pip-whispering-woods CI on a `v*` tag):
+- `pip-whispering-woods-windows.zip`
+- `pip-whispering-woods-android.apk`
