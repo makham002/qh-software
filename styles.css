@@ -322,3 +322,34 @@ footer a{color:var(--muted)}
 .policy-ur h2{font-family:"Noto Nastaliq Urdu",var(--display);line-height:1.9;letter-spacing:0}
 .policy-ur li,.policy-ur p{line-height:2.2}
 .policy-ur [lang="en"]{font-family:var(--body)}
+
+/* ── Tailors pages, Dec 2026: PC + phone together, "what's new" band, phone strip ── */
+.lp-duo{position:relative;width:100%;margin-top:14px;padding-bottom:3%}
+.lp-duo .lp-shot{margin:0;width:86%;display:block}
+.lp-phone{position:absolute;inset-inline-end:0;bottom:0;width:23%;max-width:260px;background:#111;border-radius:30px;padding:7px;box-shadow:0 30px 60px -24px rgba(0,0,0,.55)}
+.lp-phone img{display:block;width:100%;height:auto;border-radius:23px}
+@media (max-width:700px){.lp-duo .lp-shot{width:100%}.lp-phone{width:34%;bottom:-14%;border-radius:22px;padding:5px}.lp-phone img{border-radius:17px}.lp-duo{margin-bottom:12%}}
+.lp-new{position:relative;color:#F4EEE2;background-color:#0F3D30;
+  background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.025) 0 2px,transparent 2px 7px),repeating-linear-gradient(-45deg,rgba(0,0,0,.07) 0 2px,transparent 2px 7px)}
+.lp-new::before{content:"";position:absolute;left:0;right:0;top:0;height:9px;
+  background:repeating-linear-gradient(90deg,rgba(60,40,8,.55) 0 1px,transparent 1px 40px) top/100% 70% no-repeat,repeating-linear-gradient(90deg,rgba(60,40,8,.35) 0 1px,transparent 1px 8px) top/100% 40% no-repeat,#D6AF5E}
+.lp-new .label{color:#E9C77E;background:rgba(214,175,94,.14);border-color:rgba(214,175,94,.3)}
+.lp-new .shelf-head h2{color:#F4EEE2}
+.lp-new .shelf-head p{color:rgba(244,238,226,.72)}
+.lp-new .lp-item{background:rgba(255,255,255,.055);border-color:rgba(255,255,255,.1)}
+.lp-new .lp-item h3{color:#F4EEE2;display:flex;align-items:center;gap:12px}
+.lp-new .lp-item p{color:rgba(244,238,226,.74)}
+.lp-ic{width:40px;height:40px;flex:none;border-radius:12px;background:#D6AF5E;color:#0F3D30;display:inline-flex;align-items:center;justify-content:center}
+.lp-ic svg{width:21px;height:21px}
+.lp-newshots{display:grid;gap:22px;grid-template-columns:1.6fr 1fr;margin-top:30px;align-items:center}
+.lp-newshots img{width:100%;height:auto;border-radius:12px;border:1px solid rgba(255,255,255,.12);box-shadow:0 24px 50px -28px rgba(0,0,0,.7)}
+.lp-newshots figure{margin:0;display:grid;gap:8px}
+.lp-newshots figcaption{font-size:14px;color:rgba(244,238,226,.7)}
+@media (max-width:800px){.lp-newshots{grid-template-columns:1fr}}
+.lp-phones{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(46%,190px),1fr));margin-top:34px}
+.lp-phones figure{margin:0;display:grid;gap:10px;justify-items:center;text-align:center}
+.lp-phones .frame{background:#111;border-radius:28px;padding:6px;box-shadow:0 22px 44px -26px rgba(0,0,0,.5);width:100%;max-width:240px}
+.lp-phones img{display:block;width:100%;height:auto;border-radius:22px}
+.lp-phones figcaption{font-size:14px;color:var(--muted);max-width:26ch}
+.lp-sub{font-family:var(--display);font-size:22px;font-weight:700;margin-top:44px}
+:lang(ur) .lp-sub{font-size:20px}

@@ -22,8 +22,12 @@ const CATEGORIES = [
           "Karegar and cutter hisaab: suits made each week, advances, Thursday payment and a receipt on WhatsApp",
           "Udhaar khata: who owes you money, part payments and polite WhatsApp reminders",
           "WhatsApp notifications: tell customers their order is ready in one click",
-          "Printable order receipt for every customer",
-          "Dashboard with daily stats, pending orders and revenue",
+          "New look (Dec 2026): shop green and brass, clean Urdu writing, line icons, dark mode and 6 colour themes",
+          "Dashboard with both dates, deliveries due today, ready orders and a board showing which suit is with which karegar",
+          "Cloth photo and QR tag for every cloth, and a cutting slip for the karegar with every measurement",
+          "Printable receipt (thermal 80/58 mm or A5/A6), optionally with the customer's measurements",
+          "App lock with a PIN",
+          "Crash-proof: if anything goes wrong the app keeps running and keeps an error log; safe saving so data can't be damaged",
           "Weekly cloud backup to QH Soft, plus a backup on your own computer",
           "Type Urdu with a normal English keyboard, with clear Nastaliq writing",
           "Switching from old software? Your old customers and measurements can be moved over",
@@ -31,12 +35,15 @@ const CATEGORIES = [
           "Offline license, locked to your computer"
         ],
         shots: [
-          { src: "/img/tailors-dashboard.webp", caption: "Dashboard: customers, orders, ready and pending, earnings" },
-          { src: "/img/tailors-voice.webp", caption: "Speak the measurements: the boxes fill in by themselves (yellow = filled by voice)" },
+          { src: "/img/tailors-dashboard.webp", caption: "New dashboard: due today, ready to collect, and where every suit is" },
+          { src: "/img/tailors-customer.webp", caption: "Customer page: photo, both names, totals and one-tap actions" },
+          { src: "/img/tailors-orders.webp", caption: "All orders with cloth photos, karegar, dates, status and balance" },
+          { src: "/img/tailors-receipt.webp", caption: "Customer receipt, optionally with the measurements" },
+          { src: "/img/tailors-tags.webp", caption: "Cloth tags with a QR code for each cloth" },
+          { src: "/img/tailors-dashboard-dark.webp", caption: "Dark mode" },
           { src: "/img/tailors-karegar.webp", caption: "Karegar hisaab: suits this week, advance and Thursday payment" },
           { src: "/img/tailors-udhaar.webp", caption: "Udhaar khata with WhatsApp reminders" },
-          { src: "/img/tailors-orders.webp", caption: "All orders with karegar, dates, status and balance" },
-          { src: "/img/tailors-backup.webp", caption: "Weekly cloud backup, backup on your computer and Excel export" }
+          { src: "/img/tailors-voice.webp", caption: "Speak the measurements: the boxes fill in by themselves (yellow = filled by voice)" }
         ] }
     ]
   },
@@ -59,18 +66,24 @@ const CATEGORIES = [
           "AI photo-fill: photograph a handwritten slip and the measurements fill in (part of the AI pack)",
           "Karegar and cutter hisaab: weekly suits, advances, Thursday payment and a receipt picture on WhatsApp",
           "Udhaar khata: who owes you money, part payments and WhatsApp reminders",
-          "Receipt sent as a picture on WhatsApp",
+          "New look (Dec 2026): orders as cards, big buttons, a round + for a new customer, dark mode",
+          "Scan a cloth tag or cutting slip with the camera: the order opens at once, with Mark ready, Deliver and WhatsApp",
+          "Cloth photo and QR tag for every cloth; cutting slip for the karegar",
+          "Receipt sent as a picture on WhatsApp, optionally with the customer's measurements",
+          "App lock with a PIN or your fingerprint",
           "Links to your shop's Windows PC: customers, orders, karegars and udhaar stay the same on both",
           "Use it on its own too, with an automatic weekly cloud backup",
           "License locked to your phone"
         ],
         shots: [
-          { src: "/img/tailors-android-dashboard.webp", caption: "Dashboard: customers, orders, ready and pending, earnings" },
+          { src: "/img/tailors-android-dashboard.webp", caption: "New dashboard: due today, ready to collect, and where every suit is" },
+          { src: "/img/tailors-android-orders.webp", caption: "Orders as cards with cloth photos, status and balance" },
+          { src: "/img/tailors-android-scan.webp", caption: "Scan a cloth tag: the order opens with the next step" },
+          { src: "/img/tailors-android-customer.webp", caption: "Customer page with totals and one-tap actions" },
+          { src: "/img/tailors-android-receipt.webp", caption: "Receipt picture for WhatsApp, with measurements" },
           { src: "/img/tailors-android-voice.webp", caption: "Speak the measurements: the boxes fill in by themselves" },
-          { src: "/img/tailors-android-styles.webp", caption: "Collar, cuff, pockets, daman and other style choices" },
           { src: "/img/tailors-android-karegar.webp", caption: "Karegar hisaab: suits, advance and Thursday payment" },
-          { src: "/img/tailors-android-udhaar.webp", caption: "Udhaar khata with WhatsApp reminders" },
-          { src: "/img/tailors-android-orders.webp", caption: "All orders with karegar, dates and status" }
+          { src: "/img/tailors-android-udhaar.webp", caption: "Udhaar khata with WhatsApp reminders" }
         ] }
     ]
   }
