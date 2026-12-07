@@ -1,17 +1,18 @@
 /* ---------------------------------------------------------------
-   ADD OR EDIT PRODUCTS HERE.
-   Each category is shown on its own page: "windows" on /windows/,
-   "mobile" on /mobile/ (split into APK downloads and Google Play by
-   each app's "store"). To add a product, add an entry to that
-   category's "products". A new category also needs its own page with
-   an empty <div class="grid" data-shelf="ID"></div>.
+   ADD OR EDIT PRODUCTS HERE. Every page reads this file, so a change
+   here shows up everywhere (Home, Windows, Mobile, How to buy).
+   "windows" apps appear on /windows, "mobile" apps on /mobile (under
+   APK downloads, or Google Play with  store: "play"  and a playUrl).
+   filters: the filter buttons on the Windows page.
+   trial: link to a free trial installer, if there is one.
+   Apps still being built go in UPCOMING further down.
 ---------------------------------------------------------------- */
 const CATEGORIES = [
   {
     id: "windows", name: "Windows software", short: "Windows",
     blurb: "Desktop software for Windows 10 and 11. Pay once for lifetime access.",
     products: [
-      { name: "Tailors", icon: "/img/tailors-icon.svg", price: 10000, priceNote: "Lifetime access", monthly: 400,
+      { name: "Tailors", icon: "/img/tailors-icon.svg", filters: ["Business"], price: 10000, priceNote: "Lifetime access", monthly: 400,
         review: "https://g.page/r/CXBnrS7RdWSeEBM/review",
         tags: ["Windows desktop", "Works fully offline", "Urdu interface"],
         desc: "Complete shop management for tailors, in Urdu. Keep every customer's measurements, track each order from booking to delivery, pay your karegars every Thursday and know who still owes you money.",
@@ -122,12 +123,80 @@ const GLOGO = `<svg class="g-logo" viewBox="0 0 48 48" width="20" height="20" ar
 const rs = n => "Rs " + n.toLocaleString("en-PK");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
-/* Each page has empty boxes marked data-shelf="windows", "mobile:apk",
-   "mobile:play" or "books"; the matching apps or books are drawn into them.
-   A mobile app goes under Google Play when it has  store: "play"  and a
-   playUrl, otherwise under APK downloads. */
+/* ---------------------------------------------------------------
+   APPS IN DEVELOPMENT. Shown as "Coming soon" cards (no price, no
+   download). When one is ready, move it into CATEGORIES above with its
+   price, features and download.
+   platform: "windows" or "mobile". icon: a name from ICONS below.
+---------------------------------------------------------------- */
+const UPCOMING = [
+  { name: "UDrop Desktop", platform: "windows", icon: "udrop", colors: ["#34D399", "#0E7490"], filters: ["Utilities"],
+    desc: "Copy on your phone, paste on your PC. Clipboard sync and instant file drop between Windows and Android over your own Wi-Fi, end-to-end encrypted." },
+  { name: "BillBook Lite", platform: "windows", icon: "bill", colors: ["#60A5FA", "#1D4ED8"], filters: ["Business"],
+    desc: "Bills and invoices for small shops." },
+  { name: "PC Tune-Up Kit", platform: "windows", icon: "tune", colors: ["#F472B6", "#BE185D"], filters: ["Utilities"],
+    desc: "Tools to keep a Windows PC clean and quick." },
+  { name: "Student Record Manager", platform: "windows", icon: "student", colors: ["#A78BFA", "#6D28D9"], filters: ["Education"],
+    desc: "Student records for schools, academies and tutors." },
+  { name: "UDrop Android", platform: "mobile", icon: "udrop", colors: ["#34D399", "#0E7490"], store: "play",
+    desc: "The phone side of UDrop: share text and files to your PC from the Share menu or a Quick Settings tile." },
+  { name: "Kharcha: Expense Tracker", platform: "mobile", icon: "wallet", colors: ["#FCD34D", "#B45309"], store: "play",
+    desc: "Keep track of daily spending." },
+  { name: "Dukaan Orders", platform: "mobile", icon: "store", colors: ["#FB923C", "#C2410C"], store: "play",
+    desc: "Orders for small shops, on your phone." }
+];
+
+/* Line icons used on cards, menus and the home page */
+const ICONS = {
+  windows: '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
+  mobile: '<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/>',
+  udrop: '<rect x="2" y="5" width="11" height="8" rx="1.5"/><rect x="16" y="9" width="6" height="11" rx="1.5"/><path d="M5 17h6M14 7h3a2 2 0 0 1 2 2"/>',
+  bill: '<path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/>',
+  tune: '<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
+  student: '<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/>',
+  wallet: '<path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v11a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2z"/><circle cx="16" cy="14.5" r="1.2"/>',
+  store: '<path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 13v8h14v-8"/>',
+  download: '<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',
+  play: '<path d="M5 3.5v17l15-8.5z"/>',
+  check: '<path d="m5 12 5 5 9-10"/>'
+};
+const icon = (name, cls = "ico") => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name] || ""}</svg>`;
+
+/* Home page app switcher: the live previews on the right of the hero.
+   rows: [text, detail, done?]. Rows animate in one after another. */
+const SHOWCASE = [
+  { id: "tailors-pc", tab: "Tailors", sub: "Windows", icon: "windows", kind: "desktop", title: "Tailors · Al-Noor Tailors",
+    link: { href: "/windows", text: "See Tailors for Windows" },
+    rows: [["Lifetime access activated", "JazzCash · Rs 10,000", 1], ["Measurements saved by voice", "Customer #142", 1], ["Order booked: 2 suits", "Advance Rs 3,000", 1], ["Delivery due", "DUE_DATE", 0]] },
+  { id: "tailors-phone", tab: "Tailors", sub: "Android", icon: "mobile", kind: "phone", title: "Tailors",
+    link: { href: "/mobile", text: "See Tailors for Android" },
+    rows: [["Cloth tag scanned", "Order #1042", 1], ["Marked ready", "2 suits", 1], ["WhatsApp sent", "Customer told", 1], ["Udhaar left", "Rs 2,000", 0]] },
+  { id: "udrop", tab: "UDrop", sub: "Coming soon", icon: "udrop", kind: "split", title: "UDrop", soon: true,
+    link: { href: "/windows", text: "UDrop is in testing" },
+    rows: [["Copied on phone", "text · 2 KB", 1], ["Pasted on PC", "Ctrl + V", 1], ["Photo dropped to PC", "4.1 MB", 1], ["Encrypted on your Wi-Fi", "no cloud", 1]] }
+];
+
+/* About page: real customer words go here, e.g.
+   { quote: "…", name: "Shop name", place: "City" } */
+const TESTIMONIALS = [];
+
+/* The site's security policy blocks style="" in HTML, so colours and
+   animation order are set from data-* attributes here instead. */
+const applyVars = scope => {
+  scope.querySelectorAll("[data-c1]").forEach(el => { el.style.setProperty("--c1", el.dataset.c1); el.style.setProperty("--c2", el.dataset.c2); });
+  scope.querySelectorAll("[data-i]").forEach(el => el.style.setProperty("--i", el.dataset.i));
+};
+const storeOf = p => (p.store === "play" ? "play" : "apk");
+const waLink = `https://wa.me/92${CONTACT.whatsapp.replace(/\D/g, "").replace(/^0/, "")}`;
+const dueText = () => new Date(Date.now() + 4 * 864e5).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
+const FEATURES_SHOWN = 5;
+
+const storeBadges = p => p.phone || p.platform === "mobile" ? `<div class="stores">${storeOf(p) === "play"
+  ? `<span class="store play">${icon("play")}<span><small>Get it on</small><b>Google Play</b></span></span>`
+  : `<span class="store">${icon("download")}<span><small>Direct</small><b>APK download</b></span></span>`}</div>` : "";
+
 const appCard = (p, ci, pi) => `
-      <article class="card reveal${p.shots ? " wide" : ""}">
+      <article class="card reveal${p.shots ? " wide" : ""}" data-filters="${esc((p.filters || []).join("|"))}">
         ${p.shots && p.phone ? `<div class="shots phone-shots">
           <div class="phone-row">${p.shots.map((s, si) => `<button type="button" data-shot="${ci}:${pi}:${si}" aria-label="${esc(s.caption)}"><img src="${esc(s.src)}" alt="${esc(s.caption)}" loading="lazy"></button>`).join("")}</div>
           <p class="tiny-muted">Tap a screenshot to enlarge.</p>
@@ -137,23 +206,31 @@ const appCard = (p, ci, pi) => `
           <p class="tiny-muted">Tap a screenshot to enlarge. Customer details are blurred.</p>
         </div>` : ""}
         <div class="card-info">
-        <div class="card-top"><div class="icon${p.icon ? " img" : ""}">${p.icon ? `<img src="${esc(p.icon)}" width="48" height="48" alt="">` : esc(p.name[0])}</div><span class="price">${rs(p.price)}</span></div>${p.priceNote ? `<span class="label">${esc(p.priceNote)}</span>` : ""}${p.monthly ? `<span class="addon">or ${rs(p.monthly)} a month</span>` : ""}${p.addon ? `<span class="addon">+ ${esc(p.addon.name)}: ${rs(p.addon.price)} a ${esc(p.addon.per)}${p.addon.note ? ` (${esc(p.addon.note)})` : ""}</span>` : ""}
+        <div class="card-top"><div class="app-icon${p.icon ? " img" : ""}">${p.icon ? `<img src="${esc(p.icon)}" width="52" height="52" alt="">` : icon(p.iconName || "windows")}</div><span class="price">${rs(p.price)}</span></div>${p.priceNote ? `<span class="label">${esc(p.priceNote)}</span>` : ""}${p.monthly ? `<span class="addon">or ${rs(p.monthly)} a month</span>` : ""}${p.addon ? `<span class="addon">+ ${esc(p.addon.name)}: ${rs(p.addon.price)} a ${esc(p.addon.per)}${p.addon.note ? ` (${esc(p.addon.note)})` : ""}</span>` : ""}
         <div><h3>${esc(p.name)}</h3><p class="desc">${esc(p.desc)}</p></div>
-        <ul class="feats">${p.features.map(f => `<li>${esc(f)}</li>`).join("")}</ul>
-        <div class="meta">${[...(p.tags || []), p.platform, p.version, p.size].filter(Boolean).map(x => `<span class="chip">${esc(x)}</span>`).join("")}</div>
+        ${storeBadges(p)}
+        <ul class="feats">${p.features.slice(0, FEATURES_SHOWN).map(f => `<li>${esc(f)}</li>`).join("")}</ul>
+        ${p.features.length > FEATURES_SHOWN ? `<details class="acc"><summary>All ${p.features.length} features</summary><ul class="feats">${p.features.slice(FEATURES_SHOWN).map(f => `<li>${esc(f)}</li>`).join("")}</ul></details>` : ""}
+        <div class="meta">${[...(p.tags || []), p.version, p.size].filter(Boolean).map(x => `<span class="chip">${esc(x)}</span>`).join("")}</div>
         <div class="actions">
           <button class="btn" type="button" data-buy="${ci}:${pi}">Buy now</button>
           ${p.download ? `<a class="btn ghost" href="${esc(p.download.href)}" download>${esc(p.download.label)}</a>` : ""}
           ${p.playUrl ? `<a class="btn ghost" href="${esc(p.playUrl)}" target="_blank" rel="noopener">Get it on Google Play</a>` : ""}
-          ${p.trial ? `<button class="btn ghost" type="button" data-trial="${esc(p.name)}">Free trial</button>` : ""}
-          <a class="btn ghost" href="https://wa.me/92${CONTACT.whatsapp.replace(/\D/g, "").replace(/^0/, "")}" target="_blank" rel="noopener">Ask a question</a>
+          ${p.trial ? `<a class="btn ghost" href="${esc(p.trial)}" download>Free trial</a>` : ""}
+          <a class="btn ghost" href="${waLink}" target="_blank" rel="noopener">Ask a question</a>
         </div>
         ${p.download ? `<p class="tiny-muted">Install the app, then enter the license key you receive after payment. Android may ask you to allow installing from your browser: tap Settings, allow it, and go back.</p>
         <p class="dl-count" data-book="${esc(p.download.id)}" data-label="app" hidden></p>` : ""}
         ${p.review ? `<a class="g-review" href="${esc(p.review)}" target="_blank" rel="noopener">${GLOGO}<span>Using ${esc(p.name)}? <b>Review us on Google</b></span></a>` : ""}
         </div>
       </article>`;
-const soonCard = (title, text) => `<div class="card soon reveal"><h3>${title}</h3><p>${text}</p></div>`;
+const soonApp = u => `
+      <article class="card soon-app reveal" data-filters="${esc(["Coming soon", ...(u.filters || [])].join("|"))}">
+        <div class="soon-top"><div class="app-icon" data-c1="${esc(u.colors[0])}" data-c2="${esc(u.colors[1])}">${icon(u.icon)}</div><span class="badge">Coming soon</span></div>
+        <div><h3>${esc(u.name)}</h3><p>${esc(u.desc)}</p></div>
+        ${u.platform === "mobile" ? storeBadges(u) : ""}
+        <div class="meta"><span class="chip">In development</span>${(u.filters || []).map(f => `<span class="chip">${esc(f)}</span>`).join("")}</div>
+      </article>`;
 const bookCard = b => `
       <article class="card book reveal">
         <img class="cover" src="${esc(b.cover)}" width="440" height="625" alt="Cover of ${esc(b.title)}" loading="lazy">
@@ -164,43 +241,123 @@ const bookCard = b => `
           <p class="dl-count" data-book="${esc(b.file.split("/").pop().replace(/\.pdf$/, ""))}" hidden></p>
         </div>
       </article>`;
-const storeOf = p => (p.store === "play" ? "play" : "apk");
 function shelfItems(key){
   const [catId, store] = key.split(":");
   const ci = CATEGORIES.findIndex(c => c.id === catId);
   if (ci < 0) return [];
   return CATEGORIES[ci].products.map((p, pi) => ({ p, ci, pi })).filter(x => !store || storeOf(x.p) === store);
 }
-const plural = (n, one, many) => n + " " + (n === 1 ? one : many);
+const upcomingFor = key => {
+  const [plat, store] = key.split(":");
+  return UPCOMING.filter(u => u.platform === plat && (!store || storeOf(u) === store));
+};
 
+/* Each page has empty boxes marked data-shelf="windows", "mobile:apk",
+   "mobile:play" or "books"; the matching apps or books are drawn into them. */
 function render(){
   document.querySelectorAll("[data-shelf]").forEach(box => {
     const key = box.dataset.shelf;
     if (key === "books"){ box.innerHTML = BOOKS.map(bookCard).join(""); return; }
-    const items = shelfItems(key);
-    let soon;
-    if (key === "mobile:play") soon = items.length
-      ? soonCard("More coming to Google Play", "New apps are being prepared for the Play Store. Have an idea? <a href=\"/#contact\">Tell me</a>.")
-      : `<div class="card soon play-soon reveal"><span class="play-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5v17l14-8.5z"/></svg></span><h3>Coming soon to Google Play</h3><p>The first QH Soft apps are on their way to the Play Store. Until then, download them as an APK above.</p><a class="btn ghost" href="#apk">See APK downloads</a></div>`;
-    else soon = soonCard(items.length ? "More coming soon" : "First app coming soon",
-      `New ${key.startsWith("mobile") ? "mobile" : "Windows"} apps are added regularly. Have an idea? <a href="/#contact">Tell me</a>.`);
-    box.innerHTML = items.map(x => appCard(x.p, x.ci, x.pi)).join("") + soon;
+    box.innerHTML = shelfItems(key).map(x => appCard(x.p, x.ci, x.pi)).join("") + upcomingFor(key).map(soonApp).join("");
   });
+  /* filter chips on the Windows page */
+  document.querySelectorAll("[data-filter-for]").forEach(bar => {
+    const box = document.querySelector(`[data-shelf="${bar.dataset.filterFor}"]`);
+    if (!box) return;
+    const cards = [...box.querySelectorAll("[data-filters]")];
+    const tags = [...new Set(cards.flatMap(c => c.dataset.filters.split("|").filter(Boolean)))].filter(t => t !== "Coming soon");
+    const all = ["All", ...tags, "Available now", "Coming soon"];
+    bar.innerHTML = all.map((t, i) => `<button type="button" aria-pressed="${i === 0}">${esc(t)}</button>`).join("");
+    const count = document.querySelector(`[data-filter-count="${bar.dataset.filterFor}"]`);
+    const apply = t => {
+      let n = 0;
+      cards.forEach(c => {
+        const f = c.dataset.filters.split("|"), soon = c.classList.contains("soon-app");
+        const show = t === "All" || (t === "Available now" ? !soon : t === "Coming soon" ? soon : f.includes(t));
+        c.classList.toggle("is-hidden", !show); if (show) n++;
+      });
+      if (count) count.textContent = n + (n === 1 ? " app" : " apps");
+    };
+    bar.addEventListener("click", e => {
+      const b = e.target.closest("button"); if (!b) return;
+      bar.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+      apply(b.textContent);
+    });
+    apply("All");
+  });
+  /* payment numbers (How to buy page) and payment chips (home) */
+  document.querySelectorAll("[data-paycards]").forEach(box => {
+    box.innerHTML = PAY.map(m => {
+      const num = m.to.split("·").pop().trim();
+      return `<div class="lum paycard reveal"><div class="top"><span class="logo ${esc(["jazzcash", "easypaisa"].includes(m.id) ? m.id : "other")}">${esc(m.name.slice(0, 2))}</span><div><h3>${esc(m.name)}</h3><span class="tiny-muted">${esc(m.note)}</span></div></div>
+        <div class="num"><span>${esc(num)}</span><button class="copy-btn" type="button" data-copy="${esc(num.replace(/\s/g, ""))}">Copy</button></div>
+        <span class="tiny-muted">Name on account: Qazi Hussain Shah</span></div>`;
+    }).join("");
+  });
+  document.querySelectorAll("[data-paychips]").forEach(box => { box.innerHTML = PAY.map(m => `<span>${esc(m.name)}</span>`).join(""); });
+  /* testimonials (About page) */
+  document.querySelectorAll("[data-testimonials]").forEach(box => {
+    if (!TESTIMONIALS.length){ box.hidden = true; return; }
+    box.innerHTML = TESTIMONIALS.map(t => `<figure class="lum reveal"><blockquote>${esc(t.quote)}</blockquote><figcaption class="who"><b>${esc(t.name)}</b>${t.place ? " · " + esc(t.place) : ""}</figcaption></figure>`).join("");
+  });
+  /* numbers */
   const apps = CATEGORIES.reduce((n, c) => n + c.products.length, 0);
-  const counts = { apps, books: BOOKS.length, "mobile:apk": shelfItems("mobile:apk").length, "mobile:play": shelfItems("mobile:play").length };
+  const counts = { apps, books: BOOKS.length, soon: UPCOMING.length,
+    "mobile:apk": shelfItems("mobile:apk").length + upcomingFor("mobile:apk").length,
+    "mobile:play": shelfItems("mobile:play").length + upcomingFor("mobile:play").length };
   document.querySelectorAll("[data-count]").forEach(el => { el.textContent = counts[el.dataset.count] ?? 0; });
-  const home = document.getElementById("count");
-  if (home) home.textContent = apps;
-  document.querySelectorAll("[data-count-label]").forEach(el => {
-    const k = el.dataset.countLabel;
-    el.textContent = k === "books" ? plural(BOOKS.length, "book", "books") : plural(shelfItems(k).length, "app", "apps");
-  });
+  applyVars(document);
+  if (window.qhReveal) window.qhReveal();
 }
 render();
 
+/* home page: app switcher with animated previews */
+const sw = document.querySelector("[data-switcher]");
+if (sw){
+  const rowsHtml = s => s.rows.map((r, i) => `<div class="mock-row${r[2] ? " ok" : ""}" data-i="${i}"><span>${r[2] ? '<i class="dot"></i>' : ""}${esc(r[0])}</span><span class="mono">${esc(r[1] === "DUE_DATE" ? dueText() : r[1])}</span></div>`).join("");
+  const win = s => `<div class="mock"><div class="mock-bar"><i></i><i></i><i></i>${esc(s.title)}${s.soon ? '<span class="tag">Coming soon</span>' : ""}</div><div class="mock-body">${rowsHtml(s)}</div></div>`;
+  const phone = s => `<div class="mock-phone"><div class="mock"><div class="mock-bar">${esc(s.title)}${s.soon ? '<span class="tag">Soon</span>' : ""}</div><div class="mock-body">${rowsHtml(s)}</div></div></div>`;
+  const split = s => {
+    const a = { ...s, rows: s.rows.slice(0, 2), title: "Phone" }, b = { ...s, rows: s.rows.slice(2), title: "PC" };
+    return `<div class="mock-split"><div>${phone(a)}</div><span class="beam" aria-hidden="true"></span><div>${win(b)}</div></div>`;
+  };
+  sw.innerHTML = `<div class="sw-tabs" role="tablist" aria-label="App previews">${SHOWCASE.map((s, i) => `<button class="sw-tab" type="button" role="tab" id="tab-${s.id}" aria-controls="panel-${s.id}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${icon(s.icon)}<span>${esc(s.tab)}<small>${esc(s.sub)}</small></span><span class="bar"></span></button>`).join("")}</div>
+    <div class="sw-stage">${SHOWCASE.map((s, i) => `<div class="sw-panel${i === 0 ? " on" : ""}" role="tabpanel" id="panel-${s.id}" aria-labelledby="tab-${s.id}">${s.kind === "phone" ? phone(s) : s.kind === "split" ? split(s) : win(s)}</div>`).join("")}</div>
+    <div class="sw-caption"><span data-sw-note>${esc(SHOWCASE[0].link.text)}</span><a data-sw-link href="${esc(SHOWCASE[0].link.href)}">Open →</a></div>`;
+  applyVars(sw);
+  const tabs = [...sw.querySelectorAll(".sw-tab")], panels = [...sw.querySelectorAll(".sw-panel")];
+  let idx = 0, timer = null;
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const show = (i, focus) => {
+    idx = (i + tabs.length) % tabs.length;
+    tabs.forEach((t, k) => { t.setAttribute("aria-selected", String(k === idx)); t.tabIndex = k === idx ? 0 : -1; });
+    panels.forEach((p, k) => { p.classList.remove("on"); if (k === idx){ void p.offsetWidth; p.classList.add("on"); } });
+    sw.querySelector("[data-sw-note]").textContent = SHOWCASE[idx].link.text;
+    sw.querySelector("[data-sw-link]").href = SHOWCASE[idx].link.href;
+    if (focus) tabs[idx].focus();
+    restart();
+  };
+  const restart = () => {
+    clearTimeout(timer);
+    if (calm || sw.matches(":hover") || sw.contains(document.activeElement)) { sw.classList.remove("auto"); return; }
+    sw.classList.remove("auto"); void sw.offsetWidth; sw.classList.add("auto");
+    timer = setTimeout(() => show(idx + 1), 6000);
+  };
+  tabs.forEach((t, i) => t.addEventListener("click", () => show(i)));
+  sw.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight") show(idx + 1, true);
+    if (e.key === "ArrowLeft") show(idx - 1, true);
+  });
+  sw.addEventListener("mouseenter", () => { clearTimeout(timer); sw.classList.remove("auto"); });
+  sw.addEventListener("mouseleave", restart);
+  sw.addEventListener("focusout", () => setTimeout(restart, 0));
+  restart();
+}
+
 /* old links like qazisoft.com/#windows now have their own page */
 if (document.body.dataset.page === "home"){
-  const old = { "#about": "/about/", "#windows": "/windows/", "#mobile": "/mobile/", "#books": "/books/", "#shelves": "/windows/" }[location.hash];
+  const old = { "#about": "/about", "#windows": "/windows", "#mobile": "/mobile", "#books": "/books", "#shelves": "/windows",
+    "#how": "/how-to-buy", "#faq": "/how-to-buy#faq", "#contact": "/contact" }[location.hash];
   if (old) location.replace(old);
 }
 
@@ -215,13 +372,6 @@ fetch("/api/downloads", { cache: "no-store" }).then(r => r.ok ? r.json() : {}).t
     el.hidden = false;
   });
 }).catch(() => {});
-
-/* hero example: the delivery date is always a few days from today */
-const due = document.getElementById("hero-due");
-if (due){
-  const d = new Date(Date.now() + 4 * 864e5);
-  due.textContent = d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
-}
 
 /* checkout dialog */
 const overlay = document.getElementById("overlay");
@@ -260,12 +410,6 @@ function showPayTo(i){
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-buy]");
   if (b){ const [ci,pi] = b.dataset.buy.split(":").map(Number); openBuy(ci,pi); }
-  const t = e.target.closest("[data-trial]");
-  if (t){ t.textContent = "Trial link sent on request"; t.disabled = true; }
-  const c = e.target.closest("[data-copy]");
-  if (c){
-    navigator.clipboard?.writeText(c.dataset.copy).then(() => { c.textContent = "Copied"; }, () => { c.textContent = "Select to copy"; });
-  }
 });
 if (overlay){
 document.getElementById("methods").addEventListener("change", e => showPayTo(Number(e.target.value)));

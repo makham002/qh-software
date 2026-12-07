@@ -3,14 +3,21 @@
 Static website, hosted on Cloudflare Pages. No server, no database, no build step.
 
 ## Files
-- `index.html` – home page: intro, links to every section, how to buy, FAQ and contact
-- `about/`, `windows/`, `mobile/`, `books/` – one page each. The Mobile page has two
-  sections: **APK downloads** and **Google Play**.
-- `styles.css` – design (light and dark mode)
-- `site.js` – shared by all pages: dark mode button, phone menu, fade-in effects
-- `app.js` – **your apps, books and payment details live here.** Edit the `CATEGORIES` list to add apps, `BOOKS` for books, and the `PAY` list for JazzCash / Easypaisa / bank details.
+- Pages (one HTML file each, served without `.html`, e.g. qazisoft.com/windows):
+  `index.html` (home), `windows.html`, `mobile.html` (APK downloads + Google Play),
+  `books.html`, `how-to-buy.html` (steps, payment numbers, license help, FAQ),
+  `about.html`, `contact.html`.
+- `styles.css` – design. Dark by default; visitors can switch to light mode.
+- `components.js` – shared by all pages: theme switch, phone menu, current-page
+  highlight in the menu, copy buttons, fade-in effects.
+- `app.js` – **apps, books and payment details live here, for every page.**
+  `CATEGORIES` = apps for sale, `UPCOMING` = apps shown as "Coming soon",
+  `BOOKS`, `PAY` (JazzCash / Easypaisa; add Raast or a bank here and it shows on
+  How to buy and Home), `SHOWCASE` = the live previews in the home page hero,
+  `TESTIMONIALS` = customer quotes on the About page (empty until you add real ones).
   For a mobile app, `store: "apk"` puts it under APK downloads; `store: "play"` plus
-  `playUrl: "https://play.google.com/store/apps/details?id=..."` puts it under Google Play.
+  `playUrl` puts it under Google Play.
+- Note: the security headers block inline `style=""` attributes, so keep styling in `styles.css`.
 - `_headers` – security headers Cloudflare adds to every page
 - `404.html`, `robots.txt`, `favicon.svg`
 

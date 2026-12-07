@@ -1,0 +1,100 @@
+/* Shared by every page. Loaded in <head> (no defer) so the theme is set
+   before the page paints. Dark is the default; the header button switches
+   to light and the choice is remembered.
+   Also: marks the current page in the menu, the phone drawer menu,
+   copy buttons, fade-in on scroll, and the Mobile page section switcher. */
+(function () {
+  var KEY = "qh-theme", root = document.documentElement;
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  root.setAttribute("data-theme", saved === "light" ? "light" : "dark");
+  root.classList.add("js");
+
+  function syncTheme() {
+    var dark = root.getAttribute("data-theme") !== "light";
+    document.querySelectorAll("[data-theme-toggle]").forEach(function (b) {
+      b.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+      b.setAttribute("aria-pressed", dark ? "true" : "false");
+    });
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", dark ? "#090E0C" : "#F4F7F5");
+  }
+
+  /* "/windows", "/windows.html" and "/windows/" all count as the Windows page */
+  function pageKey(path) {
+    var p = path.replace(/\/index\.html$/, "/").replace(/\.html$/, "").replace(/\/+$/, "");
+    return p === "" ? "/" : p;
+  }
+
+  function setDrawer(nav, open) {
+    nav.classList.toggle("open", open);
+    document.body.style.overflow = open ? "hidden" : "";
+    nav.querySelectorAll("[data-menu-toggle]").forEach(function (b) { b.setAttribute("aria-expanded", open ? "true" : "false"); });
+    if (open) { var first = nav.querySelector(".s-links a"); if (first) first.focus(); }
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    syncTheme();
+
+    /* active page in the menu and footer */
+    var here = pageKey(location.pathname);
+    document.querySelectorAll(".s-links > a[href], .s-foot .col a[href]").forEach(function (a) {
+      var u = new URL(a.getAttribute("href"), location.href);
+      if (u.origin === location.origin && !u.hash && pageKey(u.pathname) === here) a.setAttribute("aria-current", "page");
+    });
+
+    var nav = document.querySelector(".s-nav");
+    document.addEventListener("click", function (e) {
+      if (e.target.closest("[data-theme-toggle]")) {
+        var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+        root.setAttribute("data-theme", next);
+        try { localStorage.setItem(KEY, next); } catch (err) {}
+        syncTheme();
+      }
+      if (nav) {
+        var m = e.target.closest("[data-menu-toggle]");
+        if (m) setDrawer(nav, !nav.classList.contains("open"));
+        else if (nav.classList.contains("open") && (e.target.closest(".s-links a") || e.target.closest(".scrim"))) setDrawer(nav, false);
+      }
+      var c = e.target.closest("[data-copy]");
+      if (c) {
+        var label = c.textContent;
+        var done = function (t) { c.textContent = t; c.classList.add("done"); setTimeout(function () { c.textContent = label; c.classList.remove("done"); }, 1800); };
+        if (navigator.clipboard) navigator.clipboard.writeText(c.getAttribute("data-copy")).then(function () { done("Copied"); }, function () { done("Select to copy"); });
+        else done("Select to copy");
+      }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && nav && nav.classList.contains("open")) { setDrawer(nav, false); var b = nav.querySelector(".menu-btn"); if (b) b.focus(); }
+    });
+    if (nav) {
+      var onScroll = function () { nav.classList.toggle("scrolled", window.scrollY > 8); };
+      onScroll(); window.addEventListener("scroll", onScroll, { passive: true });
+    }
+
+    /* Mobile page: highlight APK downloads / Google Play for the section in view */
+    var segs = document.querySelectorAll(".seg a[href^='#']");
+    if (segs.length) {
+      var mark = function (id) { segs.forEach(function (a) { a.classList.toggle("active", a.getAttribute("href") === "#" + id); }); };
+      mark(location.hash === "#play" ? "play" : "apk");
+      if ("IntersectionObserver" in window) {
+        var so = new IntersectionObserver(function (en) { en.forEach(function (x) { if (x.isIntersecting) mark(x.target.id); }); }, { rootMargin: "-45% 0px -50% 0px" });
+        segs.forEach(function (a) { var el = document.querySelector(a.getAttribute("href")); if (el) so.observe(el); });
+      }
+    }
+    window.qhReveal();
+  });
+
+  /* fade things in as they scroll into view; app.js calls this again
+     after it draws the product cards */
+  window.qhReveal = function () {
+    var els = document.querySelectorAll(".reveal:not(.in)");
+    if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      els.forEach(function (el) { el.classList.add("in"); }); return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+    }, { rootMargin: "0px 0px -40px 0px" });
+    els.forEach(function (el) { io.observe(el); });
+  };
+})();
