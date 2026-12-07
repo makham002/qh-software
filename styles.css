@@ -468,3 +468,12 @@ nav:not(.site-nav) .navlinks{margin-left:auto}
 nav:not(.site-nav) .nav-tools .icon-btn{width:36px;height:36px}
 .play-soon{grid-column:1/-1}
 @media (max-width:520px){.seg{display:grid;grid-template-columns:1fr 1fr;width:100%}.seg a{justify-content:center;padding:10px 8px;font-size:14.5px}}
+/* games "coming soon" tile, and 5 tiles on the home page */
+.tile-soon{border-style:dashed;background:transparent}
+.tile-soon:hover{transform:none;box-shadow:none;border-color:var(--line)}
+.tile-soon .ph-icon{background:var(--soft);color:var(--accent)}
+.explore .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+.explore .tile-about{grid-column:span 2;display:grid;grid-template-columns:auto 1fr;column-gap:20px;align-content:start}
+.explore .tile-about img{grid-row:1/span 4;align-self:start}
+@media (max-width:980px){.explore .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.explore .tiles{grid-template-columns:1fr}.explore .tile-about{grid-column:auto;display:flex}}
