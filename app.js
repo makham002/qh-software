@@ -1,8 +1,10 @@
 /* ---------------------------------------------------------------
    ADD OR EDIT PRODUCTS HERE.
-   To add a new category (e.g. "Web tools" or "Templates"), add one
-   object to CATEGORIES. It gets its own section and menu link.
-   To add a product, add an entry to that category's "products".
+   Each category is shown on its own page: "windows" on /windows/,
+   "mobile" on /mobile/ (split into APK downloads and Google Play by
+   each app's "store"). To add a product, add an entry to that
+   category's "products". A new category also needs its own page with
+   an empty <div class="grid" data-shelf="ID"></div>.
 ---------------------------------------------------------------- */
 const CATEGORIES = [
   {
@@ -54,6 +56,7 @@ const CATEGORIES = [
       { name: "Tailors for Android", icon: "/img/tailors-android-icon.svg", price: 5000, priceNote: "Lifetime access", monthly: 400,
         addon: { name: "AI photo + voice fill", price: 200, per: "month", note: "optional" },
         phone: true,
+        store: "apk",   // "apk" = APK downloads section, "play" = Google Play section (also add playUrl)
         // To release a new version: replace /downloads/tailors-android.apk (same file name)
         download: { href: "/downloads/tailors-android.apk", id: "tailors-android", label: "Download app (APK)" },
         tags: ["Android phone", "Urdu interface", "Syncs with Tailors for Windows"],
@@ -119,14 +122,12 @@ const GLOGO = `<svg class="g-logo" viewBox="0 0 48 48" width="20" height="20" ar
 const rs = n => "Rs " + n.toLocaleString("en-PK");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
-function render(){
-  const main = document.getElementById("shelves");
-  const nav = document.getElementById("navlinks");
-  let total = 0;
-  main.innerHTML = CATEGORIES.map((cat, ci) => {
-    total += cat.products.length;
-    const cards = cat.products.map((p, pi) => `
-      <article class="card${p.shots ? " wide" : ""}">
+/* Each page has empty boxes marked data-shelf="windows", "mobile:apk",
+   "mobile:play" or "books"; the matching apps or books are drawn into them.
+   A mobile app goes under Google Play when it has  store: "play"  and a
+   playUrl, otherwise under APK downloads. */
+const appCard = (p, ci, pi) => `
+      <article class="card reveal${p.shots ? " wide" : ""}">
         ${p.shots && p.phone ? `<div class="shots phone-shots">
           <div class="phone-row">${p.shots.map((s, si) => `<button type="button" data-shot="${ci}:${pi}:${si}" aria-label="${esc(s.caption)}"><img src="${esc(s.src)}" alt="${esc(s.caption)}" loading="lazy"></button>`).join("")}</div>
           <p class="tiny-muted">Tap a screenshot to enlarge.</p>
@@ -143,6 +144,7 @@ function render(){
         <div class="actions">
           <button class="btn" type="button" data-buy="${ci}:${pi}">Buy now</button>
           ${p.download ? `<a class="btn ghost" href="${esc(p.download.href)}" download>${esc(p.download.label)}</a>` : ""}
+          ${p.playUrl ? `<a class="btn ghost" href="${esc(p.playUrl)}" target="_blank" rel="noopener">Get it on Google Play</a>` : ""}
           ${p.trial ? `<button class="btn ghost" type="button" data-trial="${esc(p.name)}">Free trial</button>` : ""}
           <a class="btn ghost" href="https://wa.me/92${CONTACT.whatsapp.replace(/\D/g, "").replace(/^0/, "")}" target="_blank" rel="noopener">Ask a question</a>
         </div>
@@ -150,17 +152,10 @@ function render(){
         <p class="dl-count" data-book="${esc(p.download.id)}" data-label="app" hidden></p>` : ""}
         ${p.review ? `<a class="g-review" href="${esc(p.review)}" target="_blank" rel="noopener">${GLOGO}<span>Using ${esc(p.name)}? <b>Review us on Google</b></span></a>` : ""}
         </div>
-      </article>`).join("");
-    return `<section class="shelf" id="${esc(cat.id)}"><div class="wrap">
-      <div class="shelf-head"><div><span class="label">${cat.products.length ? cat.products.length + (cat.products.length === 1 ? " app" : " apps") : "Coming soon"}</span><h2>${esc(cat.name)}</h2><p>${esc(cat.blurb)}</p></div></div>
-      <div class="grid">${cards}
-        <div class="card soon"><h3>${cat.products.length ? "More coming soon" : "First app coming soon"}</h3><p>New ${esc(cat.short.toLowerCase())} apps are added regularly. Have an idea? <a href="#contact">Tell me</a>.</p></div>
-      </div></div></section>`;
-  }).join("");
-  main.insertAdjacentHTML("beforeend", `<section class="shelf" id="books"><div class="wrap">
-    <div class="shelf-head"><div><span class="label">${BOOKS.length} books</span><h2>Books</h2><p>Books I've written in English and Urdu. Download the PDF, no sign-up needed.</p></div></div>
-    <div class="grid">${BOOKS.map(b => `
-      <article class="card book">
+      </article>`;
+const soonCard = (title, text) => `<div class="card soon reveal"><h3>${title}</h3><p>${text}</p></div>`;
+const bookCard = b => `
+      <article class="card book reveal">
         <img class="cover" src="${esc(b.cover)}" width="440" height="625" alt="Cover of ${esc(b.title)}" loading="lazy">
         <div class="card-info">
           <div><h3>${esc(b.title)}</h3><span class="label">${esc(b.subtitle)}</span><p class="desc">${esc(b.desc)}</p></div>
@@ -168,14 +163,46 @@ function render(){
           <div class="actions"><a class="btn" href="${esc(b.file)}" download>Download PDF</a></div>
           <p class="dl-count" data-book="${esc(b.file.split("/").pop().replace(/\.pdf$/, ""))}" hidden></p>
         </div>
-      </article>`).join("")}
-    </div></div></section>`);
-  nav.insertAdjacentHTML("afterbegin", CATEGORIES.map(c => `<a href="#${esc(c.id)}">${esc(c.short)}</a>`).join("") + `<a href="#books">Books</a>`);
-  const aboutLink = nav.querySelector('a[href="#about"]');
-  if (aboutLink) nav.prepend(aboutLink);
-  document.getElementById("count").textContent = total;
+      </article>`;
+const storeOf = p => (p.store === "play" ? "play" : "apk");
+function shelfItems(key){
+  const [catId, store] = key.split(":");
+  const ci = CATEGORIES.findIndex(c => c.id === catId);
+  if (ci < 0) return [];
+  return CATEGORIES[ci].products.map((p, pi) => ({ p, ci, pi })).filter(x => !store || storeOf(x.p) === store);
+}
+const plural = (n, one, many) => n + " " + (n === 1 ? one : many);
+
+function render(){
+  document.querySelectorAll("[data-shelf]").forEach(box => {
+    const key = box.dataset.shelf;
+    if (key === "books"){ box.innerHTML = BOOKS.map(bookCard).join(""); return; }
+    const items = shelfItems(key);
+    let soon;
+    if (key === "mobile:play") soon = items.length
+      ? soonCard("More coming to Google Play", "New apps are being prepared for the Play Store. Have an idea? <a href=\"/#contact\">Tell me</a>.")
+      : `<div class="card soon play-soon reveal"><span class="play-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5v17l14-8.5z"/></svg></span><h3>Coming soon to Google Play</h3><p>The first QH Soft apps are on their way to the Play Store. Until then, download them as an APK above.</p><a class="btn ghost" href="#apk">See APK downloads</a></div>`;
+    else soon = soonCard(items.length ? "More coming soon" : "First app coming soon",
+      `New ${key.startsWith("mobile") ? "mobile" : "Windows"} apps are added regularly. Have an idea? <a href="/#contact">Tell me</a>.`);
+    box.innerHTML = items.map(x => appCard(x.p, x.ci, x.pi)).join("") + soon;
+  });
+  const apps = CATEGORIES.reduce((n, c) => n + c.products.length, 0);
+  const counts = { apps, books: BOOKS.length, "mobile:apk": shelfItems("mobile:apk").length, "mobile:play": shelfItems("mobile:play").length };
+  document.querySelectorAll("[data-count]").forEach(el => { el.textContent = counts[el.dataset.count] ?? 0; });
+  const home = document.getElementById("count");
+  if (home) home.textContent = apps;
+  document.querySelectorAll("[data-count-label]").forEach(el => {
+    const k = el.dataset.countLabel;
+    el.textContent = k === "books" ? plural(BOOKS.length, "book", "books") : plural(shelfItems(k).length, "app", "apps");
+  });
 }
 render();
+
+/* old links like qazisoft.com/#windows now have their own page */
+if (document.body.dataset.page === "home"){
+  const old = { "#about": "/about/", "#windows": "/windows/", "#mobile": "/mobile/", "#books": "/books/", "#shelves": "/windows/" }[location.hash];
+  if (old) location.replace(old);
+}
 
 /* download counts: only shown once a book or app passes SHOW_COUNT_FROM
    downloads, so small early numbers stay hidden. Counting keeps running. */
@@ -240,6 +267,7 @@ document.addEventListener("click", e => {
     navigator.clipboard?.writeText(c.dataset.copy).then(() => { c.textContent = "Copied"; }, () => { c.textContent = "Select to copy"; });
   }
 });
+if (overlay){
 document.getElementById("methods").addEventListener("change", e => showPayTo(Number(e.target.value)));
 document.getElementById("plans").addEventListener("change", e => { plan = e.target.value; showPrice(); showPayTo(payIdx); });
 function closeDlg(){ overlay.hidden = true; }
@@ -251,11 +279,12 @@ document.getElementById("dlg-done").addEventListener("click", () => {
   m.textContent = "Send your receipt for " + current.name + (current.monthly ? (plan === "month" ? " (monthly)" : " (lifetime)") : "") + (CONTACT.whatsapp ? " on WhatsApp to " + CONTACT.whatsapp + " or" : "") + " by email to " + CONTACT.email + ".";
   m.hidden = false;
 });
+}
 
 /* contact form: sends the message to the site (saved for Qazi to read).
    If sending fails, the visitor is pointed to WhatsApp instead. */
 const cform = document.getElementById("contact-form");
-cform.addEventListener("submit", async e => {
+if (cform) cform.addEventListener("submit", async e => {
   e.preventDefault();
   const v = id => document.getElementById(id).value.trim();
   const msg = document.getElementById("formmsg"), btn = cform.querySelector("button[type=submit]");
@@ -277,6 +306,7 @@ cform.addEventListener("submit", async e => {
 
 /* screenshot lightbox */
 const lb = document.getElementById("lightbox");
+if (lb){
 let lbShots = [], lbIdx = 0;
 function showShot(){
   const s = lbShots[lbIdx];
@@ -409,3 +439,4 @@ document.addEventListener("keydown", e => {
   if (e.key === "ArrowLeft" && zoom === 1) document.getElementById("lb-prev").click();
   if (e.key === "ArrowRight" && zoom === 1) document.getElementById("lb-next").click();
 });
+}
