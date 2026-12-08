@@ -85,6 +85,16 @@
     window.qhReveal();
   });
 
+  /* cards with class "lum" glow where the pointer is (mouse and pen only) */
+  document.addEventListener("pointermove", function (e) {
+    if (e.pointerType === "touch") return;
+    var card = e.target.closest && e.target.closest(".lum");
+    if (!card) return;
+    var r = card.getBoundingClientRect();
+    card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+    card.style.setProperty("--my", (e.clientY - r.top) + "px");
+  }, { passive: true });
+
   /* fade things in as they scroll into view; app.js calls this again
      after it draws the product cards */
   window.qhReveal = function () {

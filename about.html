@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" dir="ltr" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -23,9 +23,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="/styles.css?v=25">
-<script src="/components.js?v=25"></script>
-<script src="/app.js?v=25" defer></script>
+<link rel="stylesheet" href="/styles.css?v=26">
+<script src="/components.js?v=26"></script>
+<script src="/app.js?v=26" defer></script>
 </head>
 <body data-page="about">
 <!--email_off-->
@@ -34,14 +34,14 @@
   <a class="brand" href="/"><img src="/favicon.svg?v=22" width="30" height="30" alt="">QH <span>Soft</span></a>
   <nav class="s-links" id="s-links" aria-label="Main">
     <div class="drawer-head"><a class="brand" href="/"><img src="/favicon.svg?v=22" width="30" height="30" alt="">QH <span>Soft</span></a><button class="icon-btn" type="button" data-menu-toggle aria-label="Close menu"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <a href="/about"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>About</a>
     <a href="/windows"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Windows</a>
     <a href="/mobile"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>Mobile</a>
     <a href="/books"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h13"/><path d="M8 7h7"/></svg>Books</a>
     <a href="/how-to-buy"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg>How to buy</a>
-    <a href="/about"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>About</a>
     <a class="nav-cta" href="/contact"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Contact</a>
   </nav>
-  <div class="s-tools"><button class="icon-btn theme-btn" type="button" data-theme-toggle aria-label="Switch to light mode"><svg class="ico i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg><svg class="ico i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button class="icon-btn menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="s-links" aria-label="Open menu"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+  <div class="s-tools"><button class="search-btn" type="button" data-search-open aria-label="Search (Ctrl+K)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span><kbd>Ctrl K</kbd></button><button class="icon-btn theme-btn" type="button" data-theme-toggle aria-label="Switch to light mode"><svg class="ico i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg><svg class="ico i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button class="icon-btn menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="s-links" aria-label="Open menu"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
 </div></header>
 <div class="scrim" aria-hidden="true"></div>
 <section class="p-hero glow-bg" id="top"><div class="wrap">
@@ -80,6 +80,11 @@
   <div><h2>Want to work together?</h2><p>Tell me about your business and what you need built.</p></div>
   <div class="cta"><a class="btn wa" href="https://wa.me/923269195680" target="_blank" rel="noopener">Chat on WhatsApp</a><a class="btn ghost" href="/contact">Contact</a></div>
 </div></div></section>
+<section class="continue"><div class="wrap"><a class="lum next-card reveal" href="/windows">
+  <span class="eyebrow">Continue exploring</span>
+  <span class="next-row"><b>Windows apps</b><span class="next-go"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+  <span class="next-sub">Desktop software for Windows 10 and 11.</span>
+</a></div></section>
 <footer class="s-foot"><div class="wrap">
   <div class="about-col"><a class="brand" href="/"><img src="/favicon.svg?v=22" width="30" height="30" alt="">QH <span>Soft</span></a>
     <p>Practical software, games, books and other digital products for people and businesses around the world, by Qazi Hussain Shah.</p>
@@ -90,6 +95,14 @@
   <div class="col"><b>Reach us</b><a href="https://wa.me/923269195680" target="_blank" rel="noopener">WhatsApp 0326 9195680</a><a href="mailto:support@qazisoft.com">support@qazisoft.com</a><a href="/privacy/">Privacy</a></div>
   <div class="base"><span>© 2026 QH Soft · Mardan, Pakistan</span><a href="#top">Back to top ↑</a></div>
 </div></footer>
+<div class="palette" id="palette" hidden>
+  <div class="pal-box" role="dialog" aria-modal="true" aria-label="Search QH Soft">
+    <div class="pal-in"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Search apps, books, questions…" aria-label="Search" role="combobox" aria-expanded="true" aria-controls="pal-results" autocomplete="off" spellcheck="false"><button class="pal-x" type="button" data-search-close aria-label="Close search">Esc</button></div>
+    <div class="pal-list" id="pal-results" role="listbox" data-results></div>
+    <div class="pal-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+  </div>
+</div>
+<a class="wa-pill" href="https://wa.me/923269195680" target="_blank" rel="noopener" aria-label="Ask on WhatsApp"><span class="wa-dot" aria-hidden="true"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.26 12.44c-.29-.15-1.71-.84-1.97-.94-.27-.1-.46-.15-.65.15-.19.29-.75.94-.92 1.13-.17.19-.34.22-.63.07-.29-.15-1.22-.45-2.33-1.44-.86-.77-1.44-1.71-1.61-2-.17-.29-.02-.45.13-.59.13-.13.29-.34.44-.51.15-.17.19-.29.29-.48.1-.19.05-.36-.02-.51-.07-.15-.65-1.57-.9-2.15-.24-.56-.48-.49-.65-.5h-.56c-.19 0-.51.07-.77.36-.27.29-1.01.99-1.01 2.41s1.04 2.8 1.18 2.99c.15.19 2.04 3.11 4.94 4.36.69.3 1.23.48 1.65.61.69.22 1.32.19 1.82.12.56-.08 1.71-.7 1.95-1.37.24-.68.24-1.25.17-1.37-.07-.12-.26-.19-.56-.34z"/></svg><span>Ask on WhatsApp</span></a>
 <!--email_on-->
 </body>
 </html>

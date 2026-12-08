@@ -48,6 +48,20 @@ const CATEGORIES = [
           { src: "/img/tailors-udhaar.webp", caption: "Udhaar khata with WhatsApp reminders" },
           { src: "/img/tailors-voice.webp", caption: "Speak the measurements: the boxes fill in by themselves (yellow = filled by voice)" }
         ] }
+      ,
+      { name: "UDrop Desktop", slug: "udrop-desktop", iconName: "udrop", colors: ["#34D399", "#0E7490"], filters: ["Utilities"],
+        site: "https://udrop-site.makham002.workers.dev",
+        tags: ["Windows 10 · 11", "Works on your Wi-Fi", "End-to-end encrypted"],
+        desc: "Copy on your phone, paste on your PC. Clipboard sync and instant file drop between Windows and Android, straight over your own Wi-Fi.",
+        features: [
+          "Clipboard sync: copy text on one device and paste it on the other",
+          "Instant file drop between your phone and PC, even large files",
+          "Finds your phone on the same Wi-Fi by itself, no cloud needed",
+          "Pair once by scanning a QR code",
+          "End-to-end encrypted (AES-256-GCM); keys stay on your devices",
+          "Lives in the system tray, with a keyboard shortcut",
+          "Optional cloud relay when you're not on the same Wi-Fi; it only ever sees encrypted data"
+        ] }
     ]
   },
   {
@@ -89,6 +103,18 @@ const CATEGORIES = [
           { src: "/img/tailors-android-karegar.webp", caption: "Karegar hisaab: suits, advance and Thursday payment" },
           { src: "/img/tailors-android-udhaar.webp", caption: "Udhaar khata with WhatsApp reminders" }
         ] }
+      ,
+      { name: "UDrop Android", slug: "udrop-android", iconName: "udrop", colors: ["#34D399", "#0E7490"], platform: "mobile",
+        site: "https://udrop-site.makham002.workers.dev",
+        tags: ["Android 8+", "Pairs with UDrop Desktop", "End-to-end encrypted"],
+        desc: "The phone side of UDrop: send text and files to your PC from the Share menu or a Quick Settings tile.",
+        features: [
+          "Share any text, photo or file to your PC from Android's Share menu",
+          "Quick Settings tile sends what you just copied in one tap",
+          "Files from your PC arrive straight on your phone",
+          "Pair with your PC by scanning a QR code",
+          "Works on your own Wi-Fi, end-to-end encrypted"
+        ] }
     ]
   }
 ];
@@ -112,7 +138,7 @@ const BOOKS = [
     tags: ["English + Urdu", "184 pages", "PDF · 4.0 MB"] }
 ];
 
-const CONTACT = { whatsapp: "0326 9195680", email: "makham002@gmail.com" };
+const CONTACT = { whatsapp: "0326 9195680", email: "support@qazisoft.com" };
 
 const PAY = [
   { id:"jazzcash", name:"JazzCash", note:"Mobile wallet transfer", to:"JazzCash · 0326 9195680" },
@@ -130,16 +156,12 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":
    platform: "windows" or "mobile". icon: a name from ICONS below.
 ---------------------------------------------------------------- */
 const UPCOMING = [
-  { name: "UDrop Desktop", platform: "windows", icon: "udrop", colors: ["#34D399", "#0E7490"], filters: ["Utilities"],
-    desc: "Copy on your phone, paste on your PC. Clipboard sync and instant file drop between Windows and Android over your own Wi-Fi, end-to-end encrypted." },
   { name: "BillBook Lite", platform: "windows", icon: "bill", colors: ["#60A5FA", "#1D4ED8"], filters: ["Business"],
     desc: "Bills and invoices for small shops." },
   { name: "PC Tune-Up Kit", platform: "windows", icon: "tune", colors: ["#F472B6", "#BE185D"], filters: ["Utilities"],
     desc: "Tools to keep a Windows PC clean and quick." },
   { name: "Student Record Manager", platform: "windows", icon: "student", colors: ["#A78BFA", "#6D28D9"], filters: ["Education"],
     desc: "Student records for schools, academies and tutors." },
-  { name: "UDrop Android", platform: "mobile", icon: "udrop", colors: ["#34D399", "#0E7490"], store: "play",
-    desc: "The phone side of UDrop: share text and files to your PC from the Share menu or a Quick Settings tile." },
   { name: "Kharcha: Expense Tracker", platform: "mobile", icon: "wallet", colors: ["#FCD34D", "#B45309"], store: "play",
     desc: "Keep track of daily spending." },
   { name: "Dukaan Orders", platform: "mobile", icon: "store", colors: ["#FB923C", "#C2410C"], store: "play",
@@ -171,8 +193,8 @@ const SHOWCASE = [
   { id: "tailors-phone", tab: "Tailors", sub: "Android", icon: "mobile", kind: "phone", title: "Tailors",
     link: { href: "/mobile", text: "See Tailors for Android" },
     rows: [["Cloth tag scanned", "Order #1042", 1], ["Marked ready", "2 suits", 1], ["WhatsApp sent", "Customer told", 1], ["Udhaar left", "Rs 2,000", 0]] },
-  { id: "udrop", tab: "UDrop", sub: "Coming soon", icon: "udrop", kind: "split", title: "UDrop", soon: true,
-    link: { href: "/windows", text: "UDrop is in testing" },
+  { id: "udrop", tab: "UDrop", sub: "PC + Android", icon: "udrop", kind: "split", title: "UDrop", soon: false,
+    link: { href: "https://udrop-site.makham002.workers.dev", text: "UDrop: copy on phone, paste on PC" },
     rows: [["Copied on phone", "text · 2 KB", 1], ["Pasted on PC", "Ctrl + V", 1], ["Photo dropped to PC", "4.1 MB", 1], ["Encrypted on your Wi-Fi", "no cloud", 1]] }
 ];
 
@@ -180,12 +202,32 @@ const SHOWCASE = [
    { quote: "…", name: "Shop name", place: "City" } */
 const TESTIMONIALS = [];
 
+/* How to buy page: common questions (also searchable with Ctrl+K). Answers may hold links. */
+const FAQ = [
+  { q: "What does lifetime access mean?",
+    a: "You pay once and keep using the app for as long as you like. There are no monthly fees." },
+  { q: "Is the app in Urdu?",
+    a: "Yes. Tailors is fully in Urdu, so you and your staff can use it without any trouble. <a href=\"/tailor-software/\">More about the tailor shop software</a> · <a href=\"/ur/darzi-software/\" lang=\"ur\">اردو میں پڑھیں</a>" },
+  { q: "Does it need internet?",
+    a: "No. Tailors works fully offline on your computer, and your data stays with you. Features that connect to outside services, such as the AI measurement scan and WhatsApp messages, may need an internet connection." },
+  { q: "Is there a free trial or demo?",
+    a: "No. Look through the screenshots on the <a href=\"/windows\">Windows</a> and <a href=\"/mobile\">Mobile</a> pages, and message me on WhatsApp with any questions before you buy. After payment you receive the installer and your license." },
+  { q: "What if I need help setting it up?",
+    a: "Message me after buying and I'll help you install it and get started." },
+  { q: "Will my antivirus or Windows warn me when installing?",
+    a: "New apps sometimes show a Windows SmartScreen notice. Click <b>More info</b>, then <b>Run anyway</b>. Every installer is scanned before upload." },
+  { q: "Do you make custom software?",
+    a: "Yes. Use the <a href=\"/contact\">contact form</a> and describe what you need. Custom work is quoted separately." }
+];
+
 /* The site's security policy blocks style="" in HTML, so colours and
    animation order are set from data-* attributes here instead. */
 const applyVars = scope => {
   scope.querySelectorAll("[data-c1]").forEach(el => { el.style.setProperty("--c1", el.dataset.c1); el.style.setProperty("--c2", el.dataset.c2); });
   scope.querySelectorAll("[data-i]").forEach(el => el.style.setProperty("--i", el.dataset.i));
 };
+const slugify = t => String(t).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const appId = p => "app-" + (p.slug || slugify(p.name));
 const storeOf = p => (p.store === "play" ? "play" : "apk");
 const waLink = `https://wa.me/92${CONTACT.whatsapp.replace(/\D/g, "").replace(/^0/, "")}`;
 const dueText = () => new Date(Date.now() + 4 * 864e5).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
@@ -196,7 +238,7 @@ const storeBadges = p => p.phone || p.platform === "mobile" ? `<div class="store
   : `<span class="store">${icon("download")}<span><small>Direct</small><b>APK download</b></span></span>`}</div>` : "";
 
 const appCard = (p, ci, pi) => `
-      <article class="card reveal${p.shots ? " wide" : ""}" data-filters="${esc((p.filters || []).join("|"))}">
+      <article class="card reveal${p.shots ? " wide" : ""}" id="${appId(p)}" data-filters="${esc((p.filters || []).join("|"))}">
         ${p.shots && p.phone ? `<div class="shots phone-shots">
           <div class="phone-row">${p.shots.map((s, si) => `<button type="button" data-shot="${ci}:${pi}:${si}" aria-label="${esc(s.caption)}"><img src="${esc(s.src)}" alt="${esc(s.caption)}" loading="lazy"></button>`).join("")}</div>
           <p class="tiny-muted">Tap a screenshot to enlarge.</p>
@@ -206,14 +248,15 @@ const appCard = (p, ci, pi) => `
           <p class="tiny-muted">Tap a screenshot to enlarge. Customer details are blurred.</p>
         </div>` : ""}
         <div class="card-info">
-        <div class="card-top"><div class="app-icon${p.icon ? " img" : ""}">${p.icon ? `<img src="${esc(p.icon)}" width="52" height="52" alt="">` : icon(p.iconName || "windows")}</div><span class="price">${rs(p.price)}</span></div>${p.priceNote ? `<span class="label">${esc(p.priceNote)}</span>` : ""}${p.monthly ? `<span class="addon">or ${rs(p.monthly)} a month</span>` : ""}${p.addon ? `<span class="addon">+ ${esc(p.addon.name)}: ${rs(p.addon.price)} a ${esc(p.addon.per)}${p.addon.note ? ` (${esc(p.addon.note)})` : ""}</span>` : ""}
+        <div class="card-top"><div class="app-icon${p.icon ? " img" : ""}"${p.colors ? ` data-c1="${esc(p.colors[0])}" data-c2="${esc(p.colors[1])}"` : ""}>${p.icon ? `<img src="${esc(p.icon)}" width="52" height="52" alt="">` : icon(p.iconName || "windows")}</div>${p.price ? `<span class="price">${rs(p.price)}</span>` : `<span class="badge green">New</span>`}</div>${p.priceNote ? `<span class="label">${esc(p.priceNote)}</span>` : ""}${p.monthly ? `<span class="addon">or ${rs(p.monthly)} a month</span>` : ""}${p.addon ? `<span class="addon">+ ${esc(p.addon.name)}: ${rs(p.addon.price)} a ${esc(p.addon.per)}${p.addon.note ? ` (${esc(p.addon.note)})` : ""}</span>` : ""}
         <div><h3>${esc(p.name)}</h3><p class="desc">${esc(p.desc)}</p></div>
         ${storeBadges(p)}
         <ul class="feats">${p.features.slice(0, FEATURES_SHOWN).map(f => `<li>${esc(f)}</li>`).join("")}</ul>
         ${p.features.length > FEATURES_SHOWN ? `<details class="acc"><summary>All ${p.features.length} features</summary><ul class="feats">${p.features.slice(FEATURES_SHOWN).map(f => `<li>${esc(f)}</li>`).join("")}</ul></details>` : ""}
         <div class="meta">${[...(p.tags || []), p.version, p.size].filter(Boolean).map(x => `<span class="chip">${esc(x)}</span>`).join("")}</div>
         <div class="actions">
-          <button class="btn" type="button" data-buy="${ci}:${pi}">Buy now</button>
+          ${p.price ? `<button class="btn" type="button" data-buy="${ci}:${pi}">Buy now</button>` : ""}
+          ${p.site ? `<a class="btn${p.price ? " ghost" : ""}" href="${esc(p.site)}" target="_blank" rel="noopener">Get ${esc(p.name.split(" ")[0])}</a>` : ""}
           ${p.download ? `<a class="btn ghost" href="${esc(p.download.href)}" download>${esc(p.download.label)}</a>` : ""}
           ${p.playUrl ? `<a class="btn ghost" href="${esc(p.playUrl)}" target="_blank" rel="noopener">Get it on Google Play</a>` : ""}
           ${p.trial ? `<a class="btn ghost" href="${esc(p.trial)}" download>Free trial</a>` : ""}
@@ -225,14 +268,14 @@ const appCard = (p, ci, pi) => `
         </div>
       </article>`;
 const soonApp = u => `
-      <article class="card soon-app reveal" data-filters="${esc(["Coming soon", ...(u.filters || [])].join("|"))}">
+      <article class="card soon-app reveal" id="${appId(u)}" data-filters="${esc(["Coming soon", ...(u.filters || [])].join("|"))}">
         <div class="soon-top"><div class="app-icon" data-c1="${esc(u.colors[0])}" data-c2="${esc(u.colors[1])}">${icon(u.icon)}</div><span class="badge">Coming soon</span></div>
         <div><h3>${esc(u.name)}</h3><p>${esc(u.desc)}</p></div>
         ${u.platform === "mobile" ? storeBadges(u) : ""}
         <div class="meta"><span class="chip">In development</span>${(u.filters || []).map(f => `<span class="chip">${esc(f)}</span>`).join("")}</div>
       </article>`;
 const bookCard = b => `
-      <article class="card book reveal">
+      <article class="card book reveal" id="book-${slugify(b.title)}">
         <img class="cover" src="${esc(b.cover)}" width="440" height="625" alt="Cover of ${esc(b.title)}" loading="lazy">
         <div class="card-info">
           <div><h3>${esc(b.title)}</h3><span class="label">${esc(b.subtitle)}</span><p class="desc">${esc(b.desc)}</p></div>
@@ -295,6 +338,9 @@ function render(){
     }).join("");
   });
   document.querySelectorAll("[data-paychips]").forEach(box => { box.innerHTML = PAY.map(m => `<span>${esc(m.name)}</span>`).join(""); });
+  document.querySelectorAll("[data-faq]").forEach(box => {
+    box.innerHTML = FAQ.map((f, i) => `<details id="faq-${i + 1}"${i === 0 ? " open" : ""}><summary>${esc(f.q)}</summary><p>${f.a}</p></details>`).join("");
+  });
   /* testimonials (About page) */
   document.querySelectorAll("[data-testimonials]").forEach(box => {
     if (!TESTIMONIALS.length){ box.hidden = true; return; }
@@ -333,7 +379,8 @@ if (sw){
     tabs.forEach((t, k) => { t.setAttribute("aria-selected", String(k === idx)); t.tabIndex = k === idx ? 0 : -1; });
     panels.forEach((p, k) => { p.classList.remove("on"); if (k === idx){ void p.offsetWidth; p.classList.add("on"); } });
     sw.querySelector("[data-sw-note]").textContent = SHOWCASE[idx].link.text;
-    sw.querySelector("[data-sw-link]").href = SHOWCASE[idx].link.href;
+    const ln = sw.querySelector("[data-sw-link]"), ext = /^https?:/.test(SHOWCASE[idx].link.href);
+    ln.href = SHOWCASE[idx].link.href; ln.target = ext ? "_blank" : ""; ln.rel = ext ? "noopener" : "";
     if (focus) tabs[idx].focus();
     restart();
   };
@@ -584,3 +631,150 @@ document.addEventListener("keydown", e => {
   if (e.key === "ArrowRight" && zoom === 1) document.getElementById("lb-next").click();
 });
 }
+
+/* ---------------------------------------------------------------
+   Links like /windows#app-udrop-desktop or /how-to-buy#faq-3: the cards
+   are drawn by this script, so scroll to (and open) the target here.
+---------------------------------------------------------------- */
+function goToHash(){
+  if (!location.hash || location.hash.length < 2) return;
+  const el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (!el) return;
+  if (el.tagName === "DETAILS") el.open = true;
+  el.classList.add("in", "flash");
+  setTimeout(() => el.classList.remove("flash"), 2200);
+  el.scrollIntoView({ block: "start" });
+}
+window.addEventListener("hashchange", goToHash);
+if (document.readyState === "complete") goToHash(); else window.addEventListener("load", goToHash);
+
+/* ---------------------------------------------------------------
+   Quick search (Ctrl+K, or / when not typing): apps, books, questions
+   and pages. Everything comes from the lists above.
+---------------------------------------------------------------- */
+const SEARCH_PAGES = [
+  ["About QH Soft", "/about", "The studio, the founder and how we work"],
+  ["Windows apps", "/windows", "Desktop software for Windows 10 and 11"],
+  ["Mobile apps", "/mobile", "APK downloads and Google Play"],
+  ["Books", "/books", "Free PDF books in English and Urdu"],
+  ["How to buy", "/how-to-buy", "Steps, payment numbers and license help"],
+  ["Contact", "/contact", "WhatsApp, email and the contact form"],
+  ["Tailor shop software guide", "/tailor-software/", "Everything Tailors can do"]
+];
+function searchIndex(){
+  const out = [];
+  CATEGORIES.forEach(c => c.products.forEach(p => out.push({ kind: c.id === "mobile" ? "Android app" : "Windows app", title: p.name, text: p.desc + " " + (p.features || []).join(" "), href: `/${c.id}#${appId(p)}`, icon: c.id === "mobile" ? "mobile" : "windows" })));
+  UPCOMING.forEach(u => out.push({ kind: "Coming soon", title: u.name, text: u.desc, href: `/${u.platform}#${appId(u)}`, icon: u.icon }));
+  BOOKS.forEach(b => out.push({ kind: "Book", title: b.title, text: b.subtitle + " " + b.desc, href: `/books#book-${slugify(b.title)}`, icon: "book" }));
+  FAQ.forEach((f, i) => out.push({ kind: "Question", title: f.q, text: f.a.replace(/<[^>]+>/g, " "), href: `/how-to-buy#faq-${i + 1}`, icon: "help" }));
+  SEARCH_PAGES.forEach(([t, h, d]) => out.push({ kind: "Page", title: t, text: d, href: h, icon: "page" }));
+  return out;
+}
+ICONS.book = '<path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h13"/>';
+ICONS.help = '<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01"/>';
+ICONS.page = '<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/>';
+(function(){
+  const pal = document.getElementById("palette");
+  if (!pal) return;
+  const input = pal.querySelector("input"), list = pal.querySelector("[data-results]");
+  const index = searchIndex();
+  let shown = [], active = 0, lastFocus = null;
+  const norm = t => t.toLowerCase();
+  function draw(){
+    const q = norm(input.value.trim());
+    const words = q.split(/\s+/).filter(Boolean);
+    shown = (words.length ? index.filter(it => words.every(w => norm(it.title + " " + it.text + " " + it.kind).includes(w)))
+      .sort((a, b) => (norm(b.title).includes(q) ? 1 : 0) - (norm(a.title).includes(q) ? 1 : 0)) : index.filter(it => it.kind !== "Question")).slice(0, 9);
+    active = 0;
+    list.innerHTML = shown.length ? shown.map((it, i) => `<a role="option" id="pr-${i}" href="${esc(it.href)}" aria-selected="${i === 0}"><span class="pi">${icon(it.icon)}</span><span><b>${esc(it.title)}</b><small>${esc(it.kind)}</small></span><span class="go">↵</span></a>`).join("")
+      : `<p class="empty">Nothing found. Try "Tailors", "UDrop", "books" or "license".</p>`;
+    input.setAttribute("aria-activedescendant", shown.length ? "pr-0" : "");
+  }
+  function mark(i){
+    const items = list.querySelectorAll("a");
+    if (!items.length) return;
+    active = (i + items.length) % items.length;
+    items.forEach((a, k) => a.setAttribute("aria-selected", String(k === active)));
+    items[active].scrollIntoView({ block: "nearest" });
+    input.setAttribute("aria-activedescendant", "pr-" + active);
+  }
+  function open(){ lastFocus = document.activeElement; pal.hidden = false; document.body.classList.add("pal-open"); input.value = ""; draw(); input.focus(); }
+  function close(){ pal.hidden = true; document.body.classList.remove("pal-open"); if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+  document.addEventListener("click", e => {
+    if (e.target.closest("[data-search-open]")) { e.preventDefault(); open(); }
+    else if (!pal.hidden && (e.target === pal || e.target.closest("[data-search-close]"))) close();
+    else if (!pal.hidden && e.target.closest("[data-results] a")) {
+      const a = e.target.closest("a"); const u = new URL(a.href);
+      close();
+      if (u.pathname === location.pathname && u.hash) { e.preventDefault(); history.pushState(null, "", u.hash); goToHash(); }
+    }
+  });
+  document.addEventListener("keydown", e => {
+    const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement && document.activeElement.tagName) || (document.activeElement && document.activeElement.isContentEditable);
+    if ((e.key === "k" || e.key === "K") && (e.ctrlKey || e.metaKey)) { e.preventDefault(); pal.hidden ? open() : close(); return; }
+    if (e.key === "/" && pal.hidden && !typing) { e.preventDefault(); open(); return; }
+    if (pal.hidden) return;
+    if (e.key === "Escape") { e.preventDefault(); close(); }
+    else if (e.key === "ArrowDown") { e.preventDefault(); mark(active + 1); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); mark(active - 1); }
+    else if (e.key === "Enter") { const a = list.querySelectorAll("a")[active]; if (a) { e.preventDefault(); a.click(); } }
+    else if (e.key === "Tab") { e.preventDefault(); input.focus(); }
+  });
+  input.addEventListener("input", draw);
+})();
+
+/* ---------------------------------------------------------------
+   Numbers in the home page hero count up when they come into view.
+---------------------------------------------------------------- */
+(function(){
+  const els = document.querySelectorAll("[data-countup]");
+  if (!els.length) return;
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const run = el => {
+    const end = parseFloat(el.textContent), suffix = el.dataset.countup || "";
+    if (isNaN(end) || calm) return;
+    const t0 = performance.now(), dur = 1200;
+    const step = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(end * e) + suffix; if (k < 1) requestAnimationFrame(step); };
+    el.textContent = "0" + suffix; requestAnimationFrame(step);
+  };
+  if (!("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver(en => en.forEach(x => { if (x.isIntersecting) { run(x.target); io.unobserve(x.target); } }), { threshold: .6 });
+  els.forEach(el => io.observe(el));
+})();
+
+/* ---------------------------------------------------------------
+   Home page: Tailors voice-fill demo. Tap a sample sentence and the
+   measurement boxes fill in one by one, marked yellow like in the app.
+   (A demo of the app's feature: nothing is recorded here.)
+---------------------------------------------------------------- */
+const VOICE_SAMPLES = [
+  { lang: "Urdu", dir: "rtl", text: "قمیض لمبائی 39، تیرا 17.5، بازو 24", fill: { length: "39", shoulder: "17.5", sleeve: "24" } },
+  { lang: "Pashto", dir: "rtl", text: "د قمیص اوږدوالی ۴۰، اوږه ۱۸، لستوڼی ۲۴.۵", fill: { length: "40", shoulder: "18", sleeve: "24.5" } },
+  { lang: "English", dir: "ltr", text: "Chest 42, collar 15.5, waist 36", fill: { chest: "42", collar: "15.5", waist: "36" } }
+];
+(function(){
+  const box = document.querySelector("[data-voice-demo]");
+  if (!box) return;
+  const phrases = box.querySelector("[data-phrases]"), fields = box.querySelectorAll("[data-field]");
+  const said = box.querySelector("[data-said]"), mic = box.querySelector(".vd-mic");
+  phrases.innerHTML = VOICE_SAMPLES.map((v, i) => `<button type="button" data-sample="${i}"><small>${esc(v.lang)}</small><span dir="${v.dir}" lang="${v.lang === "English" ? "en" : v.lang === "Urdu" ? "ur" : "ps"}">${esc(v.text)}</span></button>`).join("");
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let timers = [];
+  phrases.addEventListener("click", e => {
+    const b = e.target.closest("[data-sample]"); if (!b) return;
+    timers.forEach(clearTimeout); timers = [];
+    phrases.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    const v = VOICE_SAMPLES[Number(b.dataset.sample)];
+    fields.forEach(f => { f.value = ""; f.closest("label").classList.remove("voiced"); });
+    said.textContent = ""; said.dir = v.dir; mic.classList.add("live");
+    const words = v.text.split(" ");
+    const wordGap = calm ? 0 : 160;
+    words.forEach((w, i) => timers.push(setTimeout(() => { said.textContent = words.slice(0, i + 1).join(" "); }, i * wordGap)));
+    const start = words.length * wordGap + (calm ? 0 : 250);
+    Object.entries(v.fill).forEach(([k, val], i) => timers.push(setTimeout(() => {
+      const f = box.querySelector(`[data-field="${k}"]`); if (!f) return;
+      f.value = val; f.closest("label").classList.add("voiced");
+    }, start + i * (calm ? 0 : 420))));
+    timers.push(setTimeout(() => mic.classList.remove("live"), start + Object.keys(v.fill).length * (calm ? 0 : 420)));
+  });
+})();

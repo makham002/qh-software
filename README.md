@@ -9,12 +9,14 @@ Static website, hosted on Cloudflare Pages. No server, no database, no build ste
   `about.html`, `contact.html`.
 - `styles.css` – design. Dark by default; visitors can switch to light mode.
 - `components.js` – shared by all pages: theme switch, phone menu, current-page
-  highlight in the menu, copy buttons, fade-in effects.
+  highlight in the menu, copy buttons, card glow, fade-in effects.
 - `app.js` – **apps, books and payment details live here, for every page.**
   `CATEGORIES` = apps for sale, `UPCOMING` = apps shown as "Coming soon",
   `BOOKS`, `PAY` (JazzCash / Easypaisa; add Raast or a bank here and it shows on
   How to buy and Home), `SHOWCASE` = the live previews in the home page hero,
   `TESTIMONIALS` = customer quotes on the About page (empty until you add real ones).
+  `FAQ` = questions on How to buy. Apps, books, FAQ and pages are all searchable
+  from the header search (Ctrl+K or /).
   For a mobile app, `store: "apk"` puts it under APK downloads; `store: "play"` plus
   `playUrl` puts it under Google Play.
 - Note: the security headers block inline `style=""` attributes, so keep styling in `styles.css`.
