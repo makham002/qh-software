@@ -105,6 +105,7 @@ const CATEGORIES = [
         ] }
       ,
       { name: "UDrop Android", slug: "udrop-android", iconName: "udrop", colors: ["#34D399", "#0E7490"], platform: "mobile",
+        store: "play",  // add playUrl once it is live on Google Play
         site: "https://udrop-site.makham002.workers.dev",
         tags: ["Android 8+", "Pairs with UDrop Desktop", "End-to-end encrypted"],
         desc: "The phone side of UDrop: send text and files to your PC from the Share menu or a Quick Settings tile.",
@@ -141,8 +142,8 @@ const BOOKS = [
 const CONTACT = { whatsapp: "0326 9195680", email: "support@qazisoft.com" };
 
 const PAY = [
-  { id:"jazzcash", name:"JazzCash", note:"Mobile wallet transfer", to:"JazzCash · 0326 9195680" },
-  { id:"easypaisa", name:"Easypaisa", note:"Mobile wallet transfer", to:"Easypaisa · 0313 9228002" }
+  { id:"jazzcash", name:"JazzCash", logo:"/img/pay/jazzcash.svg", note:"Mobile wallet transfer", to:"JazzCash · 0326 9195680" },
+  { id:"easypaisa", name:"Easypaisa", logo:"/img/pay/easypaisa.svg", note:"Mobile wallet transfer", to:"Easypaisa · 0313 9228002" }
 ];
 
 const GLOGO = `<svg class="g-logo" viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.9 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 2.9-2.2 5.4-4.7 7.1l7.6 5.9c4.4-4.1 6.9-10.1 6.9-17.5z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.2-13.5-9.9l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>`;
@@ -332,7 +333,7 @@ function render(){
   document.querySelectorAll("[data-paycards]").forEach(box => {
     box.innerHTML = PAY.map(m => {
       const num = m.to.split("·").pop().trim();
-      return `<div class="lum paycard reveal"><div class="top"><span class="logo ${esc(["jazzcash", "easypaisa"].includes(m.id) ? m.id : "other")}">${esc(m.name.slice(0, 2))}</span><div><h3>${esc(m.name)}</h3><span class="tiny-muted">${esc(m.note)}</span></div></div>
+      return `<div class="lum paycard reveal"><div class="top">${m.logo ? `<img class="brand-logo" src="${esc(m.logo)}" alt="${esc(m.name)} logo" width="100" height="60">` : `<span class="logo other">${esc(m.name.slice(0, 2))}</span>`}<div><h3>${esc(m.name)}</h3><span class="tiny-muted">${esc(m.note)}</span></div></div>
         <div class="num"><span>${esc(num)}</span><button class="copy-btn" type="button" data-copy="${esc(num.replace(/\s/g, ""))}">Copy</button></div>
         <span class="tiny-muted">Name on account: Qazi Hussain Shah</span></div>`;
     }).join("");
