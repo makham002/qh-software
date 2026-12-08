@@ -157,6 +157,11 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":
    platform: "windows" or "mobile". icon: a name from ICONS below.
 ---------------------------------------------------------------- */
 const UPCOMING = [
+  /* status: replaces the "Coming soon" badge; img: a picture icon; link: a button */
+  { name: "Tailors for Android", slug: "tailors-android-play", platform: "mobile", img: "/img/tailors-android-icon.svg", store: "play",
+    status: "Closed testing", chip: "On Google Play soon",
+    desc: "Tailors is on Google Play in closed testing and opens to everyone soon. You can use it today with the APK download above.",
+    link: { href: "#app-tailors-for-android", label: "Get the APK now" } },
   { name: "BillBook Lite", platform: "windows", icon: "bill", colors: ["#60A5FA", "#1D4ED8"], filters: ["Business"],
     desc: "Bills and invoices for small shops." },
   { name: "PC Tune-Up Kit", platform: "windows", icon: "tune", colors: ["#F472B6", "#BE185D"], filters: ["Utilities"],
@@ -270,10 +275,11 @@ const appCard = (p, ci, pi) => `
       </article>`;
 const soonApp = u => `
       <article class="card soon-app reveal" id="${appId(u)}" data-filters="${esc(["Coming soon", ...(u.filters || [])].join("|"))}">
-        <div class="soon-top"><div class="app-icon" data-c1="${esc(u.colors[0])}" data-c2="${esc(u.colors[1])}">${icon(u.icon)}</div><span class="badge">Coming soon</span></div>
+        <div class="soon-top">${u.img ? `<div class="app-icon img"><img src="${esc(u.img)}" width="52" height="52" alt=""></div>` : `<div class="app-icon" data-c1="${esc(u.colors[0])}" data-c2="${esc(u.colors[1])}">${icon(u.icon)}</div>`}<span class="badge">${esc(u.status || "Coming soon")}</span></div>
         <div><h3>${esc(u.name)}</h3><p>${esc(u.desc)}</p></div>
         ${u.platform === "mobile" ? storeBadges(u) : ""}
-        <div class="meta"><span class="chip">In development</span>${(u.filters || []).map(f => `<span class="chip">${esc(f)}</span>`).join("")}</div>
+        <div class="meta"><span class="chip">${esc(u.chip || "In development")}</span>${(u.filters || []).map(f => `<span class="chip">${esc(f)}</span>`).join("")}</div>
+        ${u.link ? `<div class="actions"><a class="btn" href="${esc(u.link.href)}">${esc(u.link.label)}</a></div>` : ""}
       </article>`;
 const bookCard = b => `
       <article class="card book reveal" id="book-${slugify(b.title)}">
@@ -302,7 +308,9 @@ function render(){
   document.querySelectorAll("[data-shelf]").forEach(box => {
     const key = box.dataset.shelf;
     if (key === "books"){ box.innerHTML = BOOKS.map(bookCard).join(""); return; }
-    box.innerHTML = shelfItems(key).map(x => appCard(x.p, x.ci, x.pi)).join("") + upcomingFor(key).map(soonApp).join("");
+    /* upcoming entries with a status (e.g. Tailors in closed testing) come first */
+    const up = upcomingFor(key);
+    box.innerHTML = up.filter(u => u.status).map(soonApp).join("") + shelfItems(key).map(x => appCard(x.p, x.ci, x.pi)).join("") + up.filter(u => !u.status).map(soonApp).join("");
   });
   /* filter chips on the Windows page */
   document.querySelectorAll("[data-filter-for]").forEach(bar => {
@@ -665,7 +673,7 @@ const SEARCH_PAGES = [
 function searchIndex(){
   const out = [];
   CATEGORIES.forEach(c => c.products.forEach(p => out.push({ kind: c.id === "mobile" ? "Android app" : "Windows app", title: p.name, text: p.desc + " " + (p.features || []).join(" "), href: `/${c.id}#${appId(p)}`, icon: c.id === "mobile" ? "mobile" : "windows" })));
-  UPCOMING.forEach(u => out.push({ kind: "Coming soon", title: u.name, text: u.desc, href: `/${u.platform}#${appId(u)}`, icon: u.icon }));
+  UPCOMING.forEach(u => out.push({ kind: u.status || "Coming soon", title: u.name + (u.status ? " (Google Play)" : ""), text: u.desc, href: `/${u.platform}#${appId(u)}`, icon: u.icon || u.platform }));
   BOOKS.forEach(b => out.push({ kind: "Book", title: b.title, text: b.subtitle + " " + b.desc, href: `/books#book-${slugify(b.title)}`, icon: "book" }));
   FAQ.forEach((f, i) => out.push({ kind: "Question", title: f.q, text: f.a.replace(/<[^>]+>/g, " "), href: `/how-to-buy#faq-${i + 1}`, icon: "help" }));
   SEARCH_PAGES.forEach(([t, h, d]) => out.push({ kind: "Page", title: t, text: d, href: h, icon: "page" }));
