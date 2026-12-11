@@ -12,7 +12,8 @@ const CATEGORIES = [
     id: "windows", name: "Windows software", short: "Windows",
     blurb: "Desktop software for Windows 10 and 11. Pay once for lifetime access.",
     products: [
-      { name: "Tailors", icon: "/img/tailors-icon.svg", filters: ["Business"], price: 10000, priceNote: "Lifetime access", monthly: 400,
+      { name: "Tailors", icon: "/img/tailors-icon.svg", filters: ["Business"], price: 10000, priceNote: "Lifetime access", monthly: 500, bundle: 15000,
+        addon: { name: "AI photo + voice fill", price: 200, per: "month", note: "optional" },
         review: "https://g.page/r/CXBnrS7RdWSeEBM/review",
         tags: ["Windows desktop", "Works fully offline", "Urdu interface"],
         desc: "Complete shop management for tailors, in Urdu. Keep every customer's measurements, track each order from booking to delivery, pay your karegars every Thursday and know who still owes you money.",
@@ -68,7 +69,7 @@ const CATEGORIES = [
     id: "mobile", name: "Mobile software", short: "Mobile",
     blurb: "Android apps. Download the app here; your license key arrives on WhatsApp after payment.",
     products: [
-      { name: "Tailors for Android", icon: "/img/tailors-android-icon.svg", price: 5000, priceNote: "Lifetime access", monthly: 400,
+      { name: "Tailors for Android", icon: "/img/tailors-android-icon.svg", price: 10000, priceNote: "Lifetime access", monthly: 500, bundle: 15000,
         addon: { name: "AI photo + voice fill", price: 200, per: "month", note: "optional" },
         phone: true,
         store: "apk",   // "apk" = APK downloads section, "play" = Google Play section (also add playUrl)
@@ -211,7 +212,7 @@ const TESTIMONIALS = [];
 /* How to buy page: common questions (also searchable with Ctrl+K). Answers may hold links. */
 const FAQ = [
   { q: "What does lifetime access mean?",
-    a: "You pay once and keep using the app for as long as you like. There are no monthly fees." },
+    a: "You pay once and keep using the app for as long as you like. Tailors: Rs 10,000 for the Windows app or the mobile app, or Rs 15,000 for both. Or pay Rs 500 a month for both. AI voice and photo fill is optional: Rs 200 a month per shop, with any plan." },
   { q: "Is the app in Urdu?",
     a: "Yes. Tailors is fully in Urdu, so you and your staff can use it without any trouble. <a href=\"/tailor-software/\">More about the tailor shop software</a> · <a href=\"/ur/darzi-software/\" lang=\"ur\">اردو میں پڑھیں</a>" },
   { q: "Does it need internet?",
@@ -432,7 +433,7 @@ fetch("/api/downloads", { cache: "no-store" }).then(r => r.ok ? r.json() : {}).t
 /* checkout dialog */
 const overlay = document.getElementById("overlay");
 let current = null, plan = "life", payIdx = 0;
-const amount = () => (plan === "month" && current.monthly ? current.monthly : current.price);
+const amount = () => (plan === "month" && current.monthly ? current.monthly : plan === "both" && current.bundle ? current.bundle : current.price);
 function showPrice(){
   document.getElementById("dlg-price").textContent = rs(amount()) + (plan === "month" ? " a month" : "");
 }
@@ -447,7 +448,10 @@ function openBuy(ci, pi){
     <label class="method" for="plan-life"><input type="radio" name="plan" id="plan-life" value="life" checked>
     <span><b>Lifetime: ${rs(p.price)}</b><small>Pay once, use it for good</small></span></label>
     <label class="method" for="plan-month"><input type="radio" name="plan" id="plan-month" value="month">
-    <span><b>Monthly: ${rs(p.monthly)}</b><small>Pay each month, stop any time</small></span></label>` : "";
+    <span><b>Monthly: ${rs(p.monthly)}</b><small>Windows + mobile app together. Pay each month, stop any time</small></span></label>` : "";
+  if (p.bundle) plans.innerHTML += `
+    <label class="method" for="plan-both"><input type="radio" name="plan" id="plan-both" value="both">
+    <span><b>Windows + mobile for life: ${rs(p.bundle)}</b><small>Both apps, synced. Save ${rs(p.price * 2 - p.bundle)}</small></span></label>`;
   showPrice();
   document.getElementById("methods").innerHTML = PAY.map((m,i) => `
     <label class="method" for="pm-${m.id}"><input type="radio" name="pm" id="pm-${m.id}" value="${i}" ${i===0?"checked":""}>
@@ -461,7 +465,7 @@ function showPayTo(i){
   payIdx = i;
   const m = PAY[i];
   const addon = current.addon ? `<span class="tiny-muted">Want ${esc(current.addon.name)} too? Add ${rs(current.addon.price)} for each ${esc(current.addon.per)} and say so on WhatsApp.</span>` : "";
-  document.getElementById("payto").innerHTML = `<span class="label">Send ${rs(amount())}${plan === "month" ? " (first month)" : ""} to</span><span class="mono">${esc(m.to)}</span><span class="tiny-muted">Name on account: Qazi Hussain Shah</span>${addon}`;
+  document.getElementById("payto").innerHTML = `<span class="label">Send ${rs(amount())}${plan === "month" ? " (first month)" : plan === "both" ? " (Windows + mobile)" : ""} to</span><span class="mono">${esc(m.to)}</span><span class="tiny-muted">Name on account: Qazi Hussain Shah</span>${addon}`;
 }
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-buy]");
@@ -476,7 +480,7 @@ overlay.addEventListener("click", e => { if (e.target === overlay) closeDlg(); }
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !overlay.hidden) closeDlg(); });
 document.getElementById("dlg-done").addEventListener("click", () => {
   const m = document.getElementById("dlg-msg");
-  m.textContent = "Send your receipt for " + current.name + (current.monthly ? (plan === "month" ? " (monthly)" : " (lifetime)") : "") + (CONTACT.whatsapp ? " on WhatsApp to " + CONTACT.whatsapp + " or" : "") + " by email to " + CONTACT.email + ".";
+  m.textContent = "Send your receipt for " + current.name + (current.monthly ? (plan === "month" ? " (monthly, Windows + mobile)" : plan === "both" ? " (Windows + mobile, lifetime)" : " (lifetime)") : "") + (CONTACT.whatsapp ? " on WhatsApp to " + CONTACT.whatsapp + " or" : "") + " by email to " + CONTACT.email + ".";
   m.hidden = false;
 });
 }
