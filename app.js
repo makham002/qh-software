@@ -73,8 +73,8 @@ const CATEGORIES = [
         addon: { name: "AI photo + voice fill", price: 200, per: "month", note: "optional" },
         phone: true,
         store: "apk",   // "apk" = APK downloads section, "play" = Google Play section (also add playUrl)
-        // To release a new version: replace /downloads/tailors-android.apk (same file name)
-        download: { href: "/downloads/tailors-android.apk", id: "tailors-android", label: "Download app (APK)" },
+        // Newest APK is published automatically by GitHub to the update server (/download/apk)
+        download: { href: "/download/apk", id: "tailors-android", label: "Download app (APK)" },
         tags: ["Android phone", "Urdu interface", "Syncs with Tailors for Windows"],
         desc: "The Tailors shop app on your phone, in Urdu. Speak the measurements while you measure, check an order from anywhere, pay your karegars and send receipts on WhatsApp.",
         features: [
