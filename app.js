@@ -15,6 +15,8 @@ const CATEGORIES = [
       { name: "Tailors", icon: "/img/tailors-icon.svg", filters: ["Business"], price: 10000, priceNote: "Lifetime access", monthly: 500, bundle: 15000,
         addon: { name: "AI photo + voice fill", price: 200, per: "month", note: "optional" },
         review: "https://g.page/r/CXBnrS7RdWSeEBM/review",
+        // Newest installer is published automatically by GitHub to the update server (/download/pc)
+        download: { href: "/download/pc", id: "tailors-windows", label: "Download for Windows" },
         tags: ["Windows desktop", "Works fully offline", "Urdu interface"],
         desc: "Complete shop management for tailors, in Urdu. Keep every customer's measurements, track each order from booking to delivery, pay your karegars every Thursday and know who still owes you money.",
         features: [
@@ -269,7 +271,7 @@ const appCard = (p, ci, pi) => `
           ${p.trial ? `<a class="btn ghost" href="${esc(p.trial)}" download>Free trial</a>` : ""}
           <a class="btn ghost" href="${waLink}" target="_blank" rel="noopener">Ask a question</a>
         </div>
-        ${p.download ? `<p class="tiny-muted">Install the app, then enter the license key you receive after payment. Android may ask you to allow installing from your browser: tap Settings, allow it, and go back.</p>
+        ${p.download ? `<p class="tiny-muted">${p.phone ? "Install the app, then enter the license key you receive after payment. Android may ask you to allow installing from your browser: tap Settings, allow it, and go back." : "Install the app, then enter the license key you receive after payment. If Windows shows \u201cWindows protected your PC\u201d, click More info \u2192 Run anyway. The app updates itself after that."}</p>
         <p class="dl-count" data-book="${esc(p.download.id)}" data-label="app" hidden></p>` : ""}
         ${p.review ? `<a class="g-review" href="${esc(p.review)}" target="_blank" rel="noopener">${GLOGO}<span>Using ${esc(p.name)}? <b>Review us on Google</b></span></a>` : ""}
         </div>
