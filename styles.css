@@ -910,5 +910,5 @@ html:root[data-theme="light"] .switcher{background:linear-gradient(160deg,rgba(2
   .x3d-back{display:none}
 }
 @media (prefers-reduced-motion:reduce){.x3d-scene,.x3d-stage:hover .x3d-scene{transform:none}}
-/* Nav fits 7 links: drop link icons on mid-size screens */
-@media (min-width:1001px) and (max-width:1280px){.s-links>a:not(.nav-cta) .ico{display:none}}
+/* Nav fits 7 links: no link icons in the desktop menu (the content area is 1120px wide at every desktop size) */
+@media (min-width:1001px){.s-links>a:not(.nav-cta) .ico{display:none}}
