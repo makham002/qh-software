@@ -672,7 +672,7 @@ const SEARCH_PAGES = [
   ["Windows apps", "/windows", "Desktop software for Windows 10 and 11"],
   ["Mobile apps", "/mobile", "APK downloads and Google Play"],
   ["Books", "/books", "Free PDF books in English and Urdu"],
-  ["3D Websites", "/3d-websites", "Ready-made 3D websites: HarkatSites and Stitch Pro, from $5"],
+  ["3D Websites", "/3d-websites", "Ready-made 3D websites: HarkatSites, Stitch Pro and Dostana Shop chicken shop, from $5"],
   ["How to buy", "/how-to-buy", "Steps, payment numbers and license help"],
   ["Contact", "/contact", "WhatsApp, email and the contact form"],
   ["Tailor shop software guide", "/tailor-software/", "Everything Tailors can do"]
