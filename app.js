@@ -41,7 +41,9 @@ const CATEGORIES = [
           "Offline license, locked to your computer"
         ],
         shots: [
-          { src: "/img/tailors-dashboard.webp", caption: "New dashboard: due today, ready to collect, and where every suit is" },
+          { src: "/img/tailors-dashboard-v2.webp", caption: "New dashboard: due today, ready to collect, this week vs last week" },
+          { src: "/img/tailors-measurements.webp", caption: "Measurements: a drawing for each box, and a warning if a number looks wrong" },
+          { src: "/img/tailors-extras.webp", caption: "Extra measurements as tiles: tap to choose, see everything chosen at the top" },
           { src: "/img/tailors-customer.webp", caption: "Customer page: photo, both names, totals and one-tap actions" },
           { src: "/img/tailors-orders.webp", caption: "All orders with cloth photos, karegar, dates, status and balance" },
           { src: "/img/tailors-receipt.webp", caption: "Customer receipt, optionally with the measurements" },
@@ -97,7 +99,10 @@ const CATEGORIES = [
           "License locked to your phone"
         ],
         shots: [
-          { src: "/img/tailors-android-dashboard.webp", caption: "New dashboard: due today, ready to collect, and where every suit is" },
+          { src: "/img/tailors-android-dashboard-v2.webp", caption: "New dashboard: due today, ready to collect, this week vs last week" },
+          { src: "/img/tailors-android-menu.webp", caption: "Tap +: new customer, new order for an old customer, or scan" },
+          { src: "/img/tailors-android-measurements.webp", caption: "Measurements on the phone, with a drawing for each box" },
+          { src: "/img/tailors-android-extras.webp", caption: "Extra measurements: tap a tile to choose" },
           { src: "/img/tailors-android-orders.webp", caption: "Orders as cards with cloth photos, status and balance" },
           { src: "/img/tailors-android-scan.webp", caption: "Scan a cloth tag: the order opens with the next step" },
           { src: "/img/tailors-android-customer.webp", caption: "Customer page with totals and one-tap actions" },
