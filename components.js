@@ -83,6 +83,11 @@
         segs.forEach(function (a) { var el = document.querySelector(a.getAttribute("href")); if (el) so.observe(el); });
       }
     }
+    /* blog before/after pictures: the range input moves the line */
+    document.querySelectorAll("[data-ba]").forEach(function (v) {
+      var r = v.querySelector("input");
+      if (r) r.addEventListener("input", function () { v.style.setProperty("--pos", r.value + "%"); });
+    });
     window.qhReveal();
   });
 
