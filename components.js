@@ -40,7 +40,8 @@
     var here = pageKey(location.pathname);
     document.querySelectorAll(".s-links > a[href], .s-foot .col a[href]").forEach(function (a) {
       var u = new URL(a.getAttribute("href"), location.href);
-      if (u.origin === location.origin && !u.hash && pageKey(u.pathname) === here) a.setAttribute("aria-current", "page");
+      var k = pageKey(u.pathname);
+      if (u.origin === location.origin && !u.hash && (k === here || (k === "/blog" && here.indexOf("/blog/") === 0))) a.setAttribute("aria-current", "page");
     });
 
     var nav = document.querySelector(".s-nav");

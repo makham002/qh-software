@@ -7,6 +7,13 @@ Static website, hosted on Cloudflare Pages. No server, no database, no build ste
   `index.html` (home), `windows.html`, `mobile.html` (APK downloads + Google Play),
   `books.html`, `how-to-buy.html` (steps, payment numbers, license help, FAQ),
   `about.html`, `contact.html`.
+- `blog/` – the blog at qazisoft.com/blog/. `blog/index.html` lists the posts, each post
+  is a folder with its own `index.html` (e.g. `blog/claude-code-design-skills/`), and
+  `blog/feed.xml` is the RSS feed. To add a post: copy a post folder, rename it (lowercase
+  words and dashes, this becomes the web address), change the title, description, date and
+  text, then add it to the top of `blog/index.html`, to `blog/feed.xml`, to `sitemap.xml`
+  and to `SEARCH_PAGES` in `app.js`. Commands in a post use
+  `<div class="cmd"><code>…</code><button class="copy-btn" data-copy="…">Copy</button></div>`.
 - `styles.css` – design. Dark by default; visitors can switch to light mode.
 - `components.js` – shared by all pages: theme switch, phone menu, current-page
   highlight in the menu, copy buttons, card glow, fade-in effects.
