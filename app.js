@@ -678,6 +678,8 @@ const SEARCH_PAGES = [
   ["Mobile apps", "/mobile", "APK downloads and Google Play"],
   ["Books", "/books", "Free PDF books in English and Urdu"],
   ["3D Websites", "/3d-websites", "Ready-made 3D websites: HarkatSites, Stitch Pro and Dostana Shop chicken shop, from $5"],
+  ["Blog", "/blog/", "Guides on Claude Code skills, plugins and building websites with Claude"],
+  ["Make your website look less AI-made", "/blog/claude-code-design-skills/", "Blog: install Hallmark, Unslop and Hairline Claude Code skills on Windows"],
   ["How to buy", "/how-to-buy", "Steps, payment numbers and license help"],
   ["Contact", "/contact", "WhatsApp, email and the contact form"],
   ["Tailor shop software guide", "/tailor-software/", "Everything Tailors can do"]
