@@ -10,9 +10,19 @@ const root = fileURLToPath(new URL("..", import.meta.url));
 const PAGES = ["index", "windows", "mobile", "books", "how-to-buy", "3d-websites"];
 const START = "<!--from app.js-->", END = "<!--/from app.js-->";
 const code = readFileSync(root + "app.js", "utf8").split("/* home page: app switcher")[0];
-/* an empty box, or one this script filled before */
-const box = name => new RegExp(`(<(\\w+)[^>]*\\sdata-${name}(?:="([^"]*)")?[^>]*>)(?:${START}[\\s\\S]*?${END}|[^<]*)(</\\2>)`, "g");
+/* an empty box, or one this script filled before. The (?![\w-]) stops "count"
+   from also matching data-countup, which would overwrite that number with 0. */
+const box = name => new RegExp(`(<(\\w+)[^>]*\\sdata-${name}(?![\\w-])(?:="([^"]*)")?[^>]*>)(?:${START}[\\s\\S]*?${END}|[^<]*)(</\\2>)`, "g");
 const HTML_BOXES = ["shelf", "paycards", "paychips", "faq"];
+
+/* FAQ from app.js as schema.org data: plain-text answers, "<" escaped for the script tag */
+function faqData() {
+  const list = vm.runInNewContext(code + "\n;FAQ", { document: { querySelectorAll: () => [], querySelector: () => null }, window: {} });
+  return JSON.stringify({
+    "@context": "https://schema.org", "@type": "FAQPage", "@id": "https://qazisoft.com/how-to-buy#faq",
+    mainEntity: list.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a.replace(/<[^>]+>/g, "") } }))
+  }).replace(/</g, "\\u003c");
+}
 
 for (const page of PAGES) {
   const file = root + page + ".html";
@@ -30,6 +40,8 @@ for (const page of PAGES) {
       return open + (name === "count" ? el.textContent : START + el.innerHTML.replace(/[ \t]+\n/g, "\n") + END) + close;
     });
   }
+  /* the same questions as FAQPage data in the page head */
+  html = html.replace(/(<script type="application\/ld\+json" id="faq-data">)[\s\S]*?(<\/script>)/, (all, open, close) => open + faqData() + close);
   if (html !== before) writeFileSync(file, html);
   console.log(page, HTML_BOXES.map(n => `${n}:${found[n].length}`).join(" "), `count:${found.count.length}`, html === before ? "no change" : "updated");
 }
