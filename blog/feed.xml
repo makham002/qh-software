@@ -6,7 +6,28 @@
   <atom:link href="https://qazisoft.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Simple, tested guides on Claude Code skills, plugins and tools, and building real websites with Claude.</description>
   <language>en</language>
-  <lastBuildDate>Mon, 21 Dec 2026 12:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Tue, 22 Dec 2026 12:00:00 +0000</lastBuildDate>
+  <item>
+    <title>How I built a chicken shop website with Claude, mistakes included</title>
+    <link>https://qazisoft.com/blog/chicken-shop-website-with-claude/</link>
+    <guid isPermaLink="true">https://qazisoft.com/blog/chicken-shop-website-with-claude/</guid>
+    <pubDate>Tue, 22 Dec 2026 12:00:00 +0000</pubDate>
+    <description>How I built a real chicken shop website with Claude in three days: the designs I threw away, the 3D road that became video, and what I&#x27;d do differently.</description>
+  </item>
+  <item>
+    <title>10 copy-paste Claude prompts for a small business website</title>
+    <link>https://qazisoft.com/blog/small-business-website-prompts/</link>
+    <guid isPermaLink="true">https://qazisoft.com/blog/small-business-website-prompts/</guid>
+    <pubDate>Tue, 22 Dec 2026 12:00:00 +0000</pubDate>
+    <description>10 Claude prompts to copy for a small business website: planning, design, price list, WhatsApp orders, phone check, Google basics and a final check.</description>
+  </item>
+  <item>
+    <title>How to set up 21st.dev with Claude Code on Windows</title>
+    <link>https://qazisoft.com/blog/21st-dev-claude-code-setup/</link>
+    <guid isPermaLink="true">https://qazisoft.com/blog/21st-dev-claude-code-setup/</guid>
+    <pubDate>Tue, 22 Dec 2026 12:00:00 +0000</pubDate>
+    <description>Connect 21st.dev to Claude Code on Windows, with or without an API key. Simple steps, what the free plan includes, and fixes for common problems.</description>
+  </item>
   <item>
     <title>Make your website look less AI-made: 3 free Claude Code add-ons</title>
     <link>https://qazisoft.com/blog/claude-code-design-skills/</link>

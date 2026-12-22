@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Set up 21st.dev with Claude Code on Windows | QH Soft</title>
+<meta name="description" content="Connect 21st.dev to Claude Code on Windows, with or without an API key. Simple steps, what the free plan includes, and fixes for common problems.">
+<link rel="canonical" href="https://qazisoft.com/blog/21st-dev-claude-code-setup/">
+<meta name="theme-color" content="#15120F">
+<meta property="og:site_name" content="QH Soft">
+<meta property="og:title" content="Set up 21st.dev with Claude Code on Windows | QH Soft">
+<meta property="og:description" content="Connect 21st.dev to Claude Code on Windows, with or without an API key. Simple steps, what the free plan includes, and fixes for common problems.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://qazisoft.com/blog/21st-dev-claude-code-setup/">
+<meta property="og:image" content="https://qazisoft.com/img/blog/21st-dev-claude-code-setup.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_PK">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://qazisoft.com/img/blog/21st-dev-claude-code-setup.jpg">
+<link rel="alternate" type="application/rss+xml" title="QH Soft Blog" href="https://qazisoft.com/blog/feed.xml">
+<meta property="article:published_time" content="2026-12-22">
+<meta property="article:author" content="Qazi Hussain Shah">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "How to set up 21st.dev with Claude Code on Windows", "description": "Connect 21st.dev to Claude Code on Windows, with or without an API key. Simple steps, what the free plan includes, and fixes for common problems.", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "inLanguage": "en", "mainEntityOfPage": "https://qazisoft.com/blog/21st-dev-claude-code-setup/", "image": "https://qazisoft.com/img/blog/21st-dev-claude-code-setup.jpg", "author": {"@type": "Person", "name": "Qazi Hussain Shah", "url": "https://qazisoft.com/about"}, "publisher": {"@type": "Organization", "name": "QH Soft", "logo": {"@type": "ImageObject", "url": "https://qazisoft.com/apple-touch-icon.png"}}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "QH Soft", "item": "https://qazisoft.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://qazisoft.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "How to set up 21st.dev with Claude Code on Windows", "item": "https://qazisoft.com/blog/21st-dev-claude-code-setup/"}]}]</script>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.svg?v=22" type="image/svg+xml">
+<link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css?v=39">
+<script src="/components.js?v=39"></script>
+<script src="/app.js?v=39" defer></script>
+</head>
+<body class="blog" data-page="blog-post">
+<!--email_off-->
+<a class="skip" href="#content">Skip to content</a>
+<header class="s-nav"><div class="wrap">
+  <a class="brand" href="/"><img src="/favicon.svg?v=22" width="30" height="30" alt="">QH <span>Soft</span></a>
+  <nav class="s-links" id="s-links" aria-label="Main">
+    <div class="drawer-head"><a class="brand" href="/"><img src="/favicon.svg?v=22" width="30" height="30" alt="">QH <span>Soft</span></a><button class="icon-btn" type="button" data-menu-toggle aria-label="Close menu"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <a href="/about"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>About</a>
+    <a href="/windows"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Windows</a>
+    <a href="/mobile"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>Mobile</a>
+    <a href="/books"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h13"/><path d="M8 7h7"/></svg>Books</a>
+    <a href="/3d-websites"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg>3D Websites</a>
+    <a href="/blog/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4M12 20h8"/></svg>Blog</a>
+    <a href="/how-to-buy"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg>How to buy</a>
+    <a class="nav-cta" href="/contact"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Contact</a>
+  </nav>
+  <div class="s-tools"><button class="search-btn" type="button" data-search-open aria-label="Search (Ctrl+K)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span><kbd>Ctrl K</kbd></button><button class="icon-btn theme-btn" type="button" data-theme-toggle aria-label="Switch to light mode"><svg class="ico i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg><svg class="ico i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button class="icon-btn menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="s-links" aria-label="Open menu"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+</div></header>
+<div class="scrim" aria-hidden="true"></div>
+<main id="content"><article class="b-col">
+<header class="b-head" id="top">
+  <div class="pills"><span>Claude Code</span><span>Skills and plugins</span><span>Web design</span></div>
+  <h1>How to set up 21st.dev with Claude Code on Windows</h1>
+  <p class="sub">Connect Claude to a library of ready-made website parts. Two ways to do it, and how to fix the usual problems.</p>
+  <div class="byline"><img src="/img/qazi-hussain-shah-144.webp" width="44" height="44" alt=""><span class="who"><b>Qazi Hussain Shah <a class="follow" href="https://whatsapp.com/channel/0029VbEHYyx545uqiJhcx42o" target="_blank" rel="noopener">Follow</a></b><span>4 min read · <time datetime="2026-12-22">Dec 22, 2026</time></span></span></div>
+  <div class="b-bar"><a class="icon-link" href="/blog/">← All guides</a><span class="acts"><a class="icon-link" href="https://wa.me/?text=How%20to%20set%20up%2021st.dev%20with%20Claude%20Code%20on%20Windows%20https%3A//qazisoft.com/blog/21st-dev-claude-code-setup/" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Share</a><button class="copy-btn" type="button" data-copy="https://qazisoft.com/blog/21st-dev-claude-code-setup/">Copy link</button></span></div>
+</header>
+<figure class="b-cover"><img src="/img/blog/21st-dev-claude-code-setup.webp" width="1200" height="630" alt="Claude Code window showing three pricing sections found on 21st.dev, with the second one picked"></figure>
+<div class="prose">
+<p><a href="https://21st.dev" target="_blank" rel="noopener">21st.dev</a> is a library of ready-made website parts: pricing tables, hero sections, forms, menus. You connect it to Claude once. After that you can say "find me a pricing section" in a normal chat, and Claude searches the library and brings back real designs with pictures.</p>
+<p>There are two ways to connect it. One needs no key and works everywhere you use Claude. The other needs a key and works in one folder. I started with the second on my Windows PC, then switched to the first because it was easier. Here are both.</p>
+
+<h2 id="before">Before you start</h2>
+<ul>
+<li><strong>A 21st.dev account.</strong> The free one is enough to begin.</li>
+<li><strong>A Claude account.</strong> For way 1, Claude Code has to be signed in with that same account.</li>
+<li><strong>Node.js 18 or newer,</strong> only for way 2. Get the LTS version from <a href="https://nodejs.org" target="_blank" rel="noopener">nodejs.org</a>.</li>
+</ul>
+<p class="take"><b>What does it cost?</b> Searching is free. A free account can copy the code of 2 components a day. Paid plans start at $6 a month if you pay for a year, and remove that limit. The part that makes new designs with AI costs more. I'm on the free plan. Prices are from December 2026, so check <a href="https://21st.dev/pricing" target="_blank" rel="noopener">their pricing page</a>.</p>
+
+<h2 id="connector">Way 1: add it as a connector (start here)</h2>
+<p class="hook">No key, no commands. This is the one I use now.</p>
+<ol>
+<li>Open <a href="https://claude.ai/customize/connectors" target="_blank" rel="noopener">claude.ai/customize/connectors</a>.</li>
+<li>Click <strong>Add</strong>, then <strong>Add custom connector</strong>.</li>
+<li>Paste the link below and continue.</li>
+<li>Name it <strong>21st.dev</strong>. Leave the sign-in method Claude picks, then click <strong>Add</strong>.</li>
+<li>Connect it and sign in to your 21st.dev account when the page opens.</li>
+</ol>
+<div class="cmd"><code>https://21st.dev/api/mcp</code><button class="copy-btn" type="button" data-copy="https://21st.dev/api/mcp">Copy</button></div>
+<p>If you open that link in a browser you won't see anything useful. It's an address for Claude, not a page for you.</p>
+<p>Connectors you add there also show up in Claude Code. Start a new session and type this to see the list:</p>
+<div class="cmd"><code>/mcp</code><button class="copy-btn" type="button" data-copy="/mcp">Copy</button></div>
+<p class="take"><b>My take:</b> do this one first. If you're on Claude's free plan you can only have one custom connector, so it will use up that slot.</p>
+
+<h2 id="key">Way 2: a key, for one project folder</h2>
+<p class="hook">For when you want the settings saved inside the project.</p>
+<p>Open PowerShell in your project folder. In File Explorer, open the folder, click the address bar, type <code>powershell</code> and press Enter. Then run:</p>
+<div class="cmd"><code>npx @21st-dev/cli@latest init --client claude --write</code><button class="copy-btn" type="button" data-copy="npx @21st-dev/cli@latest init --client claude --write">Copy</button></div>
+<p>This makes a small file called <code>.mcp.json</code> that tells Claude Code where 21st.dev is. Now give it your key:</p>
+<ol>
+<li>Sign in at <a href="https://21st.dev/mcp" target="_blank" rel="noopener">21st.dev/mcp</a> and create an API key.</li>
+<li>Press Start, type <strong>environment variables</strong>, and open <strong>Edit environment variables for your account</strong>.</li>
+<li>Click <strong>New</strong>. The name is <code>API_KEY_21ST</code>. The value is your key.</li>
+<li>Close Claude and PowerShell completely, then open them again in that folder.</li>
+</ol>
+<p>The key works like a password. Don't paste it into a chat, a screenshot or a file you share. The <code>.mcp.json</code> file only holds the name of the key, not the key itself.</p>
+
+<h2 id="stuck">If something goes wrong</h2>
+<ul>
+<li><strong>The command ran but nothing was saved.</strong> Without <code>--write</code> at the end, it only prints the settings on the screen. This happened to us the first time. Run it again with <code>--write</code>.</li>
+<li><strong>PowerShell says running scripts is disabled.</strong> Type <code>npx.cmd</code> instead of <code>npx</code>. The rest of the command stays the same.</li>
+<li><strong>It works in one folder and not in another.</strong> That's how way 2 works. The settings belong to that folder. Use way 1 if you want it in every project.</li>
+<li><strong>Claude can't see the key.</strong> Windows only gives new keys to programs opened afterwards. Close everything and open it again.</li>
+</ul>
+
+<h2 id="use">What to type once it's connected</h2>
+<p>Ask for one thing at a time, in plain words. Say what kind of business it's for.</p>
+<div class="cmd"><code>Find me 5 pricing sections on 21st.dev for a small shop. Show me the pictures and links first. Don't build anything yet.</code><button class="copy-btn" type="button" data-copy="Find me 5 pricing sections on 21st.dev for a small shop. Show me the pictures and links first. Don&#x27;t build anything yet.">Copy</button></div>
+<p>When I tried "pricing section" I got back cards with a name, a picture, a link and how many people had installed each one. Look at the pictures, pick one, then say:</p>
+<div class="cmd"><code>Use number 2. Keep my own colours, fonts and text. Only take the layout.</code><button class="copy-btn" type="button" data-copy="Use number 2. Keep my own colours, fonts and text. Only take the layout.">Copy</button></div>
+<p>That second line matters. If you leave it out, your page can end up with somebody else's colours and sample text.</p>
+
+<h2 id="html">If your site is plain HTML</h2>
+<p>Most 21st.dev components are written for React, which is a different way of building websites. My chicken shop site is plain HTML, CSS and JavaScript, so I can't paste them straight in. I didn't use 21st.dev for that site.</p>
+<p>You can still use the library for ideas and ask Claude to rebuild one:</p>
+<div class="cmd"><code>Look at this 21st.dev component and rebuild the same layout in plain HTML and CSS for my page. No React, no Tailwind, no outside links.</code><button class="copy-btn" type="button" data-copy="Look at this 21st.dev component and rebuild the same layout in plain HTML and CSS for my page. No React, no Tailwind, no outside links.">Copy</button></div>
+<p class="take"><b>My take:</b> 21st.dev is best when you're starting a React app. For a simple shop website, use it to pick a layout you like, then let Claude write it in plain HTML.</p>
+
+<h2 id="which">Which way should you use?</h2>
+<table>
+<thead><tr><th></th><th>Way 1: connector</th><th>Way 2: key</th></tr></thead>
+<tbody>
+<tr><td>Works in</td><td>Claude and Claude Code, every project</td><td>Claude Code, one folder</td></tr>
+<tr><td>Needs a key</td><td>No, you sign in</td><td>Yes</td></tr>
+<tr><td>Needs Node.js</td><td>No</td><td>Yes</td></tr>
+<tr><td>Best for</td><td>Most people</td><td>Keeping settings with a project</td></tr>
+</tbody>
+</table>
+<p>You only need one of them. For free design add-ons that work well with plain HTML, read <a href="/blog/claude-code-design-skills/">my guide to Hallmark, Unslop and Hairline</a>.</p>
+</div>
+<div class="b-tags"><div class="pills"><span>Claude Code</span><span>Skills and plugins</span><span>Web design</span></div></div>
+<aside class="b-author"><img src="/img/qazi-hussain-shah-144.webp" width="72" height="72" alt="">
+  <h2>Written by Qazi Hussain Shah</h2>
+  <p>Founder of QH Soft. I build apps, 3D websites and digital products with Claude, and write down what works.</p>
+  <div class="cta"><a class="btn" href="/3d-websites">See my 3D websites</a><a class="btn ghost" href="https://whatsapp.com/channel/0029VbEHYyx545uqiJhcx42o" target="_blank" rel="noopener">Follow on WhatsApp</a></div>
+</aside>
+</article></main>
+<footer class="s-foot"><div class="wrap">
+  <div class="about-col"><a class="brand" href="/"><img src="/favicon.svg?v=22" width="30" height="30" alt="">QH <span>Soft</span></a>
+    <p>Practical software, games, books and other digital products for people and businesses around the world, by Qazi Hussain Shah.</p>
+    <div class="foot-follow"><span>Follow us on:</span><a class="soc soc-fb" href="https://www.facebook.com/profile.php?id=61596638657450" target="_blank" rel="noopener" aria-label="QH Soft on Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.95.93-1.95 1.88v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg></a><a class="soc soc-wa" href="https://whatsapp.com/channel/0029VbEHYyx545uqiJhcx42o" target="_blank" rel="noopener" aria-label="QH Soft WhatsApp Channel" title="WhatsApp Channel"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.78 14.06c-.24.68-1.42 1.3-1.960 1.35-.5.05-1.13.22-3.81-.8-3.22-1.27-5.27-4.56-5.43-4.77-.16-.21-1.3-1.73-1.3-3.3 0-1.57.82-2.34 1.11-2.66.29-.32.64-.4.85-.4h.61c.2 0 .46-.07.72.55.26.63.89 2.18.97 2.34.08.16.13.34.03.55-.1.21-.16.34-.31.53-.16.18-.33.41-.47.55-.16.16-.32.33-.14.65.18.32.81 1.33 1.74 2.16 1.2 1.07 2.21 1.4 2.53 1.56.32.16.5.13.68-.08.18-.21.79-.92 1-1.24.21-.32.42-.26.71-.16.29.11 1.84.87 2.16 1.03.32.16.53.24.61.37.08.13.08.76-.16 1.44z"/></svg></a><a class="soc soc-tt" href="https://www.tiktok.com/@qhsoft" target="_blank" rel="noopener" aria-label="QH Soft on TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5 2.6 2.6 0 0 1-2.6-2.6 2.6 2.6 0 0 1 3.34-2.49V9.66a5.68 5.68 0 0 0-.75-.05 5.69 5.69 0 0 0-5.69 5.69A5.69 5.69 0 0 0 9.85 21a5.69 5.69 0 0 0 5.69-5.69V9.01a7.33 7.33 0 0 0 4.29 1.38V7.3a4.3 4.3 0 0 1-3.23-1.48z"/></svg></a></div>
+  </div>
+  <div class="col"><b>Products</b><a href="/windows">Windows apps</a><a href="/mobile">Mobile apps</a><a href="/books">Books</a><a href="/3d-websites">3D websites</a><a href="/tailor-software/">Tailor shop software</a><a href="/ur/darzi-software/" hreflang="ur" lang="ur">درزی سافٹ ویئر</a></div>
+  <div class="col"><b>Studio</b><a href="/about">About QH Soft</a><a href="/blog/">Blog</a><a href="/how-to-buy">How to buy</a><a href="/how-to-buy#faq">FAQ</a><a href="/contact">Contact</a></div>
+  <div class="col"><b>Reach us</b><a href="https://wa.me/923269195680" target="_blank" rel="noopener">WhatsApp 0326 9195680</a><a href="mailto:support@qazisoft.com">support@qazisoft.com</a><a href="/privacy/">Privacy</a></div>
+  <div class="base"><span>© 2026 QH Soft</span><a href="#top">Back to top ↑</a></div>
+</div></footer>
+<div class="palette" id="palette" hidden>
+  <div class="pal-box" role="dialog" aria-modal="true" aria-label="Search QH Soft">
+    <div class="pal-in"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Search apps, books, questions…" aria-label="Search" role="combobox" aria-expanded="true" aria-controls="pal-results" autocomplete="off" spellcheck="false"><button class="pal-x" type="button" data-search-close aria-label="Close search">Esc</button></div>
+    <div class="pal-list" id="pal-results" role="listbox" data-results></div>
+    <div class="pal-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+  </div>
+</div>
+<a class="wa-pill" href="https://wa.me/923269195680" target="_blank" rel="noopener" aria-label="Ask on WhatsApp"><span class="wa-dot" aria-hidden="true"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.26 12.44c-.29-.15-1.71-.84-1.97-.94-.27-.1-.46-.15-.65.15-.19.29-.75.94-.92 1.13-.17.19-.34.22-.63.07-.29-.15-1.22-.45-2.33-1.44-.86-.77-1.44-1.71-1.61-2-.17-.29-.02-.45.13-.59.13-.13.29-.34.44-.51.15-.17.19-.29.29-.48.1-.19.05-.36-.02-.51-.07-.15-.65-1.57-.9-2.15-.24-.56-.48-.49-.65-.5h-.56c-.19 0-.51.07-.77.36-.27.29-1.01.99-1.01 2.41s1.04 2.8 1.18 2.99c.15.19 2.04 3.11 4.94 4.36.69.3 1.23.48 1.65.61.69.22 1.32.19 1.82.12.56-.08 1.71-.7 1.95-1.37.24-.68.24-1.25.17-1.37-.07-.12-.26-.19-.56-.34z"/></svg><span>Ask on WhatsApp</span></a>
+<!--email_on-->
+</body>
+</html>
