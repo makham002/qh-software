@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>How to Buy | QH Soft</title>
+<title>How to Buy with JazzCash or Easypaisa | QH Soft</title>
 <meta name="description" content="How to buy QH Soft apps: pay by JazzCash or Easypaisa from your phone, send the receipt, and get your lifetime license. Plus answers to common questions.">
 <link rel="canonical" href="https://qazisoft.com/how-to-buy">
 <meta name="theme-color" content="#090E0C">
 <meta property="og:site_name" content="QH Soft">
-<meta property="og:title" content="How to Buy | QH Soft">
+<meta property="og:title" content="How to Buy with JazzCash or Easypaisa | QH Soft">
 <meta property="og:description" content="How to buy QH Soft apps: pay by JazzCash or Easypaisa from your phone, send the receipt, and get your lifetime license. Plus answers to common questions.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://qazisoft.com/how-to-buy">
@@ -20,12 +20,12 @@
 <meta name="twitter:image" content="https://qazisoft.com/img/og-image.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="icon" href="/favicon.svg?v=22" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="/styles.css?v=37">
-<script src="/components.js?v=37"></script>
-<script src="/app.js?v=37" defer></script>
+<link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css?v=38">
+<script src="/components.js?v=38"></script>
+<script src="/app.js?v=38" defer></script>
 </head>
 <body data-page="how-to-buy">
 <!--email_off-->
@@ -59,7 +59,11 @@
 </div></section>
 <section class="sec" id="pay"><div class="wrap">
   <div class="sec-head reveal"><span class="eyebrow">Pay to</span><h2>Payment details</h2><p>Send the amount shown in the Buy now window to one of these accounts.</p></div>
-  <div class="paycards" data-paycards></div>
+  <div class="paycards" data-paycards><!--from app.js--><div class="lum paycard reveal"><div class="top"><img class="brand-logo" src="/img/pay/jazzcash.svg" alt="JazzCash logo" width="100" height="60"><div><h3>JazzCash</h3><span class="tiny-muted">Mobile wallet transfer</span></div></div>
+        <div class="num"><span>0326 9195680</span><button class="copy-btn" type="button" data-copy="03269195680">Copy</button></div>
+        <span class="tiny-muted">Name on account: Qazi Hussain Shah</span></div><div class="lum paycard reveal"><div class="top"><img class="brand-logo" src="/img/pay/easypaisa.svg" alt="Easypaisa logo" width="100" height="60"><div><h3>Easypaisa</h3><span class="tiny-muted">Mobile wallet transfer</span></div></div>
+        <div class="num"><span>0313 9228002</span><button class="copy-btn" type="button" data-copy="03139228002">Copy</button></div>
+        <span class="tiny-muted">Name on account: Qazi Hussain Shah</span></div><!--/from app.js--></div>
 </div></section>
 <section class="sec" id="activate"><div class="wrap">
   <div class="sec-head reveal"><span class="eyebrow">After paying</span><h2>Activate your license</h2></div>
@@ -78,7 +82,7 @@
 </div></section>
 <section class="sec" id="faq"><div class="wrap">
   <div class="sec-head reveal"><span class="eyebrow">FAQ</span><h2>Common questions</h2></div>
-  <div class="faq" data-faq></div>
+  <div class="faq" data-faq><!--from app.js--><details id="faq-1" open><summary>What does lifetime access mean?</summary><p>You pay once and keep using the app for as long as you like. Tailors: Rs 10,000 for the Windows app or the mobile app, or Rs 15,000 for both. Or pay Rs 500 a month for both. AI voice and photo fill is optional: Rs 200 a month per shop, with any plan.</p></details><details id="faq-2"><summary>Is the app in Urdu?</summary><p>Yes. Tailors is fully in Urdu, so you and your staff can use it without any trouble. <a href="/tailor-software/">More about the tailor shop software</a> · <a href="/ur/darzi-software/" lang="ur">اردو میں پڑھیں</a></p></details><details id="faq-3"><summary>Does it need internet?</summary><p>No. Tailors works fully offline on your computer, and your data stays with you. Features that connect to outside services, such as the AI measurement scan and WhatsApp messages, may need an internet connection.</p></details><details id="faq-4"><summary>Is there a free trial or demo?</summary><p>No. Look through the screenshots on the <a href="/windows">Windows</a> and <a href="/mobile">Mobile</a> pages, and message me on WhatsApp with any questions before you buy. After payment you receive the installer and your license.</p></details><details id="faq-5"><summary>What if I need help setting it up?</summary><p>Message me after buying and I'll help you install it and get started.</p></details><details id="faq-6"><summary>Will my antivirus or Windows warn me when installing?</summary><p>New apps sometimes show a Windows SmartScreen notice. Click <b>More info</b>, then <b>Run anyway</b>. Every installer is scanned before upload.</p></details><details id="faq-7"><summary>Do you make custom software?</summary><p>Yes. Use the <a href="/contact">contact form</a> and describe what you need. Custom work is quoted separately.</p></details><!--/from app.js--></div>
 </div></section>
 </main>
 <section class="band-cta"><div class="wrap"><div class="box reveal">

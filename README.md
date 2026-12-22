@@ -26,6 +26,12 @@ Static website, hosted on Cloudflare Pages. No server, no database, no build ste
   from the header search (Ctrl+K or /).
   For a mobile app, `store: "apk"` puts it under APK downloads; `store: "play"` plus
   `playUrl` puts it under Google Play.
+- `tools/prerender.mjs` – copies apps, books, payment numbers and FAQ from `app.js` into the
+  HTML so search engines and AI tools can read them. After changing those lists, run
+  `node tools/prerender.mjs` and commit the changed pages. (Visitors always get the newest
+  `app.js`, even if you forget.)
+- `fonts/` – the site's fonts, declared at the top of `styles.css`. `fonts-ur.css` adds the Urdu
+  font on the pages with long Urdu text.
 - Note: the security headers block inline `style=""` attributes, so keep styling in `styles.css`.
 - `_headers` – security headers Cloudflare adds to every page
 - `404.html`, `robots.txt`, `favicon.svg`

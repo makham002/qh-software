@@ -20,12 +20,12 @@
 <meta name="twitter:image" content="https://qazisoft.com/img/og-image.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="icon" href="/favicon.svg?v=22" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="/styles.css?v=37">
-<script src="/components.js?v=37"></script>
-<script src="/app.js?v=37" defer></script>
+<link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css?v=38">
+<script src="/components.js?v=38"></script>
+<script src="/app.js?v=38" defer></script>
 </head>
 <body data-page="books">
 <!--email_off-->
@@ -53,7 +53,34 @@
   <p class="lead">Books I've written in English and Urdu. Download the PDF, no sign-up needed.</p>
 </div></section>
 <main id="content">
-<section class="sec" id="books"><div class="wrap"><div class="grid" data-shelf="books"></div></div></section>
+<section class="sec" id="books"><div class="wrap"><div class="grid" data-shelf="books"><!--from app.js-->
+      <article class="card book reveal" id="book-agentic-ai">
+        <img class="cover" src="/img/book-agentic-ai.webp" width="440" height="625" alt="Cover of Agentic AI" loading="lazy">
+        <div class="card-info">
+          <div><h3>Agentic AI</h3><span class="label">A Complete Beginner's Guide</span><p class="desc">What AI and AI agents are and how to use them, from school to career. Written for Class 8 to 12 students.</p></div>
+          <div class="meta"><span class="chip">English + Urdu</span><span class="chip">42 pages</span><span class="chip">PDF · 3.0 MB</span></div>
+          <div class="actions"><a class="btn" href="/books/agentic-ai-beginners-guide.pdf" download>Download PDF</a></div>
+          <p class="dl-count" data-book="agentic-ai-beginners-guide" hidden></p>
+        </div>
+      </article>
+      <article class="card book reveal" id="book-ai-projects-lab">
+        <img class="cover" src="/img/book-ai-projects-lab.webp" width="440" height="625" alt="Cover of AI Projects Lab" loading="lazy">
+        <div class="card-info">
+          <div><h3>AI Projects Lab</h3><span class="label">10 Hands-On Projects</span><p class="desc">Book 2: build ten real AI projects step by step, from a study assistant to your own chatbot, with free tools.</p></div>
+          <div class="meta"><span class="chip">English + Urdu</span><span class="chip">54 pages</span><span class="chip">PDF · 2.6 MB</span></div>
+          <div class="actions"><a class="btn" href="/books/ai-projects-lab.pdf" download>Download PDF</a></div>
+          <p class="dl-count" data-book="ai-projects-lab" hidden></p>
+        </div>
+      </article>
+      <article class="card book reveal" id="book-reading-the-candles">
+        <img class="cover" src="/img/book-reading-the-candles.webp" width="440" height="625" alt="Cover of Reading the Candles" loading="lazy">
+        <div class="card-info">
+          <div><h3>Reading the Candles</h3><span class="label">Crypto technical analysis · Volume One</span><p class="desc">Learn to read a crypto price chart: candlesticks, patterns, support and resistance. Education only, not financial advice.</p></div>
+          <div class="meta"><span class="chip">English + Urdu</span><span class="chip">184 pages</span><span class="chip">PDF · 4.0 MB</span></div>
+          <div class="actions"><a class="btn" href="/books/reading-the-candles.pdf" download>Download PDF</a></div>
+          <p class="dl-count" data-book="reading-the-candles" hidden></p>
+        </div>
+      </article><!--/from app.js--></div></div></section>
 </main>
 <section class="continue"><div class="wrap"><a class="lum next-card reveal" href="/how-to-buy">
   <span class="eyebrow">Continue exploring</span>

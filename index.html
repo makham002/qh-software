@@ -21,12 +21,12 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Organization", "name": "QH Soft", "url": "https://qazisoft.com/", "logo": "https://qazisoft.com/apple-touch-icon.png", "founder": {"@type": "Person", "name": "Qazi Hussain Shah"}, "email": "support@qazisoft.com", "telephone": "+923269195680", "areaServed": "PK", "sameAs": ["https://www.facebook.com/profile.php?id=61596638657450"]}, {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Tailors", "operatingSystem": "Windows", "applicationCategory": "BusinessApplication", "description": "Shop management app for tailors in Urdu: customers, orders, suit measurements, AI measurement scan, WhatsApp notifications, receipts and automatic backup. Works offline.", "image": "https://qazisoft.com/img/tailors-dashboard-v2.webp", "inLanguage": "ur", "offers": {"@type": "Offer", "price": "10000", "priceCurrency": "PKR", "availability": "https://schema.org/InStock"}, "publisher": {"@type": "Organization", "name": "QH Soft"}}]</script>
 <link rel="icon" href="/favicon.svg?v=22" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="/styles.css?v=37">
-<script src="/components.js?v=37"></script>
-<script src="/app.js?v=37" defer></script>
+<link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css?v=38">
+<script src="/components.js?v=38"></script>
+<script src="/app.js?v=38" defer></script>
 </head>
 <body data-page="home">
 <!--email_off-->
@@ -57,7 +57,7 @@
     <div class="hero-stats">
       <div><b class="mono" data-count="apps" data-countup="">0</b><span>apps available</span></div>
       <div><b class="mono">Lifetime</b><span>access, pay once</span></div>
-      <div><b class="mono" data-countup="+ yrs">14+ yrs</b><span>freelancing since 2012</span></div>
+      <div><b class="mono" data-countup="+ yrs">0</b><span>freelancing since 2012</span></div>
     </div>
   </div>
   <div class="switcher" data-switcher aria-label="Live app previews"></div>
@@ -88,7 +88,7 @@
     <a class="lum b-win reveal" href="/windows"><div class="txt"><span class="b-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><h3>Windows desktop tools</h3><p>Software for Windows 10 and 11 that runs fast and keeps working without internet.</p><span class="go">See Windows apps <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div><img class="shot" src="/img/tailors-dashboard-v2.webp" width="1472" height="915" alt="Tailors for Windows dashboard" loading="lazy"></a>
     <a class="lum b-mob reveal" href="/mobile"><span class="b-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></span><h3>Android mobile apps</h3><p>Download the APK today. Google Play listings are on the way.</p><span class="go">See mobile apps <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div class="phone"><img src="/img/tailors-android-dashboard-v2.webp" width="540" height="1170" alt="Tailors for Android" loading="lazy"></div></a>
     <a class="lum b-custom reveal" href="/contact"><span class="b-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 4l-4 16"/></svg></span><h3>Custom business software</h3><p>Need a tool built around how your business works? Tell me what you need.</p><span class="go">Request a custom tool <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-    <a class="lum b-pay reveal" href="/how-to-buy"><span class="b-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v11a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2z"/><circle cx="16" cy="14.5" r="1.2"/></svg></span><h3>Instant local payments</h3><p>Pay from your phone. No card or account needed.</p><div class="paychips" data-paychips></div><span class="go">How to buy <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    <a class="lum b-pay reveal" href="/how-to-buy"><span class="b-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v11a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2z"/><circle cx="16" cy="14.5" r="1.2"/></svg></span><h3>Instant local payments</h3><p>Pay from your phone. No card or account needed.</p><div class="paychips" data-paychips><!--from app.js--><span>JazzCash</span><span>Easypaisa</span><!--/from app.js--></div><span class="go">How to buy <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
     <a class="lum b-books reveal" href="/books"><span class="b-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h13"/><path d="M8 7h7"/></svg></span><h3>Books</h3><p>Books I've written in English and Urdu on AI and crypto trading. Free PDF downloads.</p><div class="covers"><img src="/img/book-agentic-ai.webp" width="440" height="625" alt="" loading="lazy"><img src="/img/book-ai-projects-lab.webp" width="440" height="625" alt="" loading="lazy"><img src="/img/book-reading-the-candles.webp" width="440" height="625" alt="" loading="lazy"></div></a>
     <div class="lum b-games reveal"><span class="b-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10a5 5 0 0 1 4.6 7l-.5 1.2a2.6 2.6 0 0 1-4.3.7L15 15H9l-1.8 1.9a2.6 2.6 0 0 1-4.3-.7L2.4 15A5 5 0 0 1 7 8z"/><path d="M7 11v3M5.5 12.5h3M16 12h.01M18 13.5h.01"/></svg></span><span class="badge">Coming soon</span><h3>Games</h3><p>Games I'm building for phone and PC. The first ones are on the way.</p></div>
   </div>
