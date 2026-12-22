@@ -461,7 +461,7 @@ html:root[data-theme="light"] .kicker{color:#92400E}
 
 /* interactive app switcher */
 .switcher{border-radius:22px;padding:14px;background:linear-gradient(180deg,color-mix(in srgb,var(--surface) 92%,transparent),var(--surface));border:1px solid var(--line-2);box-shadow:var(--shadow),0 0 0 1px rgba(16,185,129,.08),0 40px 120px -60px var(--glow)}
-.sw-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:4px;border-radius:14px;background:var(--surface-2)}
+.sw-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:4px;border-radius:14px;background:var(--surface-2)}
 .sw-tab{position:relative;overflow:hidden;display:flex;align-items:center;gap:9px;padding:10px;border-radius:10px;border:0;background:transparent;color:var(--muted);font:600 13.5px var(--body);cursor:pointer;text-align:left}
 .sw-tab .ico{width:18px;height:18px}
 .sw-tab small{display:block;font:500 11px var(--mono);opacity:.75}
@@ -490,10 +490,6 @@ html:root[data-theme="light"] .kicker{color:#92400E}
 .mock-phone{width:min(240px,70%);margin:0 auto;border-radius:30px;padding:8px;background:#050807;border:1px solid var(--line-2);box-shadow:0 30px 60px -24px rgba(0,0,0,.8)}
 .mock-phone .mock{border-radius:23px;box-shadow:none}
 .mock-phone .mock-row{font-size:12.5px;padding:9px 10px}
-.mock-split{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px}
-.mock-split .mock-phone{width:100%}
-.beam{width:56px;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);background-size:200% 100%;animation:beam 1.4s linear infinite;border-radius:2px}
-@keyframes beam{from{background-position:100% 0}to{background-position:-100% 0}}
 .sw-caption{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;font-size:14px;color:var(--muted);flex-wrap:wrap}
 .sw-caption a{font-weight:600;color:var(--accent);text-decoration:none}
 
@@ -702,7 +698,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);
 @media (prefers-reduced-motion: reduce){
   .js .reveal{opacity:1;transform:none;transition:none}
   .sw-panel.on .mock-row{animation:none;opacity:1;transform:none}
-  .kicker i,.beam,.switcher.auto .sw-tab[aria-selected="true"] .bar::after{animation:none}
+  .kicker i,.switcher.auto .sw-tab[aria-selected="true"] .bar::after{animation:none}
   .sw-panel.on{animation:none}
 }
 /* the base sheet styles every <nav>; undo that for the menu inside the header */
@@ -722,11 +718,6 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);
 .s-nav{overflow-x:clip}
 .s-nav.open{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg);z-index:55}
 @media (max-width:1000px){.s-nav:not(.open) nav.s-links{visibility:hidden}}
-.mock-split{grid-template-columns:minmax(0,1fr) 36px minmax(0,1.15fr);gap:8px}
-.mock-split .beam{width:100%}
-.mock-split .mock-row{font-size:12px;padding:8px 9px}
-.mock-split .mock-row .mono{font-size:10.5px;white-space:normal;text-align:right}
-.mock-split .tag{display:none}
 @media (max-width:520px){.hero-stats div{min-width:0;flex:1 1 30%}.mock-row{font-size:12.5px}}
 
 /* ════ Dec 2026 upgrade: search, flow banner, WhatsApp pill, glow, demos ════ */
