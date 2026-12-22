@@ -53,20 +53,6 @@ const CATEGORIES = [
           { src: "/img/tailors-udhaar.webp", caption: "Udhaar khata with WhatsApp reminders" },
           { src: "/img/tailors-voice.webp", caption: "Speak the measurements: the boxes fill in by themselves (yellow = filled by voice)" }
         ] }
-      ,
-      { name: "UDrop Desktop", slug: "udrop-desktop", iconName: "udrop", colors: ["#34D399", "#0E7490"], filters: ["Utilities"],
-        site: "https://udrop-site.makham002.workers.dev",
-        tags: ["Windows 10 · 11", "Works on your Wi-Fi", "End-to-end encrypted"],
-        desc: "Copy on your phone, paste on your PC. Clipboard sync and instant file drop between Windows and Android, straight over your own Wi-Fi.",
-        features: [
-          "Clipboard sync: copy text on one device and paste it on the other",
-          "Instant file drop between your phone and PC, even large files",
-          "Finds your phone on the same Wi-Fi by itself, no cloud needed",
-          "Pair once by scanning a QR code",
-          "End-to-end encrypted (AES-256-GCM); keys stay on your devices",
-          "Lives in the system tray, with a keyboard shortcut",
-          "Optional cloud relay when you're not on the same Wi-Fi; it only ever sees encrypted data"
-        ] }
     ]
   },
   {
@@ -110,19 +96,6 @@ const CATEGORIES = [
           { src: "/img/tailors-android-voice.webp", caption: "Speak the measurements: the boxes fill in by themselves" },
           { src: "/img/tailors-android-karegar.webp", caption: "Karegar hisaab: suits, advance and Thursday payment" },
           { src: "/img/tailors-android-udhaar.webp", caption: "Udhaar khata with WhatsApp reminders" }
-        ] }
-      ,
-      { name: "UDrop Android", slug: "udrop-android", iconName: "udrop", colors: ["#34D399", "#0E7490"], platform: "mobile",
-        store: "play",  // add playUrl once it is live on Google Play
-        site: "https://udrop-site.makham002.workers.dev",
-        tags: ["Android 8+", "Pairs with UDrop Desktop", "End-to-end encrypted"],
-        desc: "The phone side of UDrop: send text and files to your PC from the Share menu or a Quick Settings tile.",
-        features: [
-          "Share any text, photo or file to your PC from Android's Share menu",
-          "Quick Settings tile sends what you just copied in one tap",
-          "Files from your PC arrive straight on your phone",
-          "Pair with your PC by scanning a QR code",
-          "Works on your own Wi-Fi, end-to-end encrypted"
         ] }
     ]
   }
@@ -186,7 +159,6 @@ const UPCOMING = [
 const ICONS = {
   windows: '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
   mobile: '<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/>',
-  udrop: '<rect x="2" y="5" width="11" height="8" rx="1.5"/><rect x="16" y="9" width="6" height="11" rx="1.5"/><path d="M5 17h6M14 7h3a2 2 0 0 1 2 2"/>',
   bill: '<path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/>',
   tune: '<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
   student: '<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/>',
@@ -206,10 +178,7 @@ const SHOWCASE = [
     rows: [["Lifetime access activated", "JazzCash · Rs 10,000", 1], ["Measurements saved by voice", "Customer #142", 1], ["Order booked: 2 suits", "Advance Rs 3,000", 1], ["Delivery due", "DUE_DATE", 0]] },
   { id: "tailors-phone", tab: "Tailors", sub: "Android", icon: "mobile", kind: "phone", title: "Tailors",
     link: { href: "/mobile", text: "See Tailors for Android" },
-    rows: [["Cloth tag scanned", "Order #1042", 1], ["Marked ready", "2 suits", 1], ["WhatsApp sent", "Customer told", 1], ["Udhaar left", "Rs 2,000", 0]] },
-  { id: "udrop", tab: "UDrop", sub: "PC + Android", icon: "udrop", kind: "split", title: "UDrop", soon: false,
-    link: { href: "https://udrop-site.makham002.workers.dev", text: "UDrop: copy on phone, paste on PC" },
-    rows: [["Copied on phone", "text · 2 KB", 1], ["Pasted on PC", "Ctrl + V", 1], ["Photo dropped to PC", "4.1 MB", 1], ["Encrypted on your Wi-Fi", "no cloud", 1]] }
+    rows: [["Cloth tag scanned", "Order #1042", 1], ["Marked ready", "2 suits", 1], ["WhatsApp sent", "Customer told", 1], ["Udhaar left", "Rs 2,000", 0]] }
 ];
 
 /* About page: real customer words go here, e.g.
@@ -380,12 +349,8 @@ if (sw){
   const rowsHtml = s => s.rows.map((r, i) => `<div class="mock-row${r[2] ? " ok" : ""}" data-i="${i}"><span>${r[2] ? '<i class="dot"></i>' : ""}${esc(r[0])}</span><span class="mono">${esc(r[1] === "DUE_DATE" ? dueText() : r[1])}</span></div>`).join("");
   const win = s => `<div class="mock"><div class="mock-bar"><i></i><i></i><i></i>${esc(s.title)}${s.soon ? '<span class="tag">Coming soon</span>' : ""}</div><div class="mock-body">${rowsHtml(s)}</div></div>`;
   const phone = s => `<div class="mock-phone"><div class="mock"><div class="mock-bar">${esc(s.title)}${s.soon ? '<span class="tag">Soon</span>' : ""}</div><div class="mock-body">${rowsHtml(s)}</div></div></div>`;
-  const split = s => {
-    const a = { ...s, rows: s.rows.slice(0, 2), title: "Phone" }, b = { ...s, rows: s.rows.slice(2), title: "PC" };
-    return `<div class="mock-split"><div>${phone(a)}</div><span class="beam" aria-hidden="true"></span><div>${win(b)}</div></div>`;
-  };
   sw.innerHTML = `<div class="sw-tabs" role="tablist" aria-label="App previews">${SHOWCASE.map((s, i) => `<button class="sw-tab" type="button" role="tab" id="tab-${s.id}" aria-controls="panel-${s.id}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${icon(s.icon)}<span>${esc(s.tab)}<small>${esc(s.sub)}</small></span><span class="bar"></span></button>`).join("")}</div>
-    <div class="sw-stage">${SHOWCASE.map((s, i) => `<div class="sw-panel${i === 0 ? " on" : ""}" role="tabpanel" id="panel-${s.id}" aria-labelledby="tab-${s.id}">${s.kind === "phone" ? phone(s) : s.kind === "split" ? split(s) : win(s)}</div>`).join("")}</div>
+    <div class="sw-stage">${SHOWCASE.map((s, i) => `<div class="sw-panel${i === 0 ? " on" : ""}" role="tabpanel" id="panel-${s.id}" aria-labelledby="tab-${s.id}">${s.kind === "phone" ? phone(s) : win(s)}</div>`).join("")}</div>
     <div class="sw-caption"><span data-sw-note>${esc(SHOWCASE[0].link.text)}</span><a data-sw-link href="${esc(SHOWCASE[0].link.href)}">Open →</a></div>`;
   applyVars(sw);
   const tabs = [...sw.querySelectorAll(".sw-tab")], panels = [...sw.querySelectorAll(".sw-panel")];
@@ -653,7 +618,7 @@ document.addEventListener("keydown", e => {
 }
 
 /* ---------------------------------------------------------------
-   Links like /windows#app-udrop-desktop or /how-to-buy#faq-3: the cards
+   Links like /windows#app-tailors or /how-to-buy#faq-3: the cards
    are drawn by this script, so scroll to (and open) the target here.
 ---------------------------------------------------------------- */
 function goToHash(){
@@ -713,7 +678,7 @@ ICONS.page = '<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/>';
       .sort((a, b) => (norm(b.title).includes(q) ? 1 : 0) - (norm(a.title).includes(q) ? 1 : 0)) : index.filter(it => it.kind !== "Question")).slice(0, 9);
     active = 0;
     list.innerHTML = shown.length ? shown.map((it, i) => `<a role="option" id="pr-${i}" href="${esc(it.href)}" aria-selected="${i === 0}"><span class="pi">${icon(it.icon)}</span><span><b>${esc(it.title)}</b><small>${esc(it.kind)}</small></span><span class="go">↵</span></a>`).join("")
-      : `<p class="empty">Nothing found. Try "Tailors", "UDrop", "books" or "license".</p>`;
+      : `<p class="empty">Nothing found. Try "Tailors", "books" or "license".</p>`;
     input.setAttribute("aria-activedescendant", shown.length ? "pr-0" : "");
   }
   function mark(i){
