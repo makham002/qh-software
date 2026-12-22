@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://qazisoft.com/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://qazisoft.com/about</loc>
@@ -10,11 +10,11 @@
   </url>
   <url>
     <loc>https://qazisoft.com/windows</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://qazisoft.com/mobile</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://qazisoft.com/books</loc>
@@ -30,7 +30,7 @@
   </url>
   <url>
     <loc>https://qazisoft.com/tailor-software/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://qazisoft.com/tailor-software/"/>
     <xhtml:link rel="alternate" hreflang="ur" href="https://qazisoft.com/ur/darzi-software/"/>
   </url>
@@ -54,6 +54,6 @@
   </url>
   <url>
     <loc>https://qazisoft.com/blog/claude-code-design-skills/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
 </urlset>
