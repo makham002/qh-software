@@ -30,7 +30,9 @@ Static website, hosted on Cloudflare Pages. No server, no database, no build ste
   HTML so search engines and AI tools can read them. After changing those lists, run
   `node tools/prerender.mjs` and commit the changed pages. (Visitors always get the newest
   `app.js`, even if you forget.)
-- `fonts/` – the site's fonts, declared at the top of `styles.css`. `fonts-ur.css` adds the Urdu
+- `fonts/` – the site's fonts, declared at the top of `styles.css`, followed by "stand-in" fonts
+  (the visitor's own Roboto or Arial, resized to match) that show until the real ones arrive.
+  The home page does not preload fonts, so its text appears sooner. `fonts-ur.css` adds the Urdu
   font on the pages with long Urdu text.
 - Note: the security headers block inline `style=""` attributes, so keep styling in `styles.css`.
 - `_headers` – security headers Cloudflare adds to every page
