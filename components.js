@@ -88,6 +88,19 @@
       var r = v.querySelector("input");
       if (r) r.addEventListener("input", function () { v.style.setProperty("--pos", r.value + "%"); });
     });
+    /* blog table of contents: mark the part you are reading */
+    var toc = document.querySelector("[data-toc]");
+    if (toc) {
+      var tocLinks = [].slice.call(toc.querySelectorAll("a")), tocWait = false;
+      var tocMark = function () {
+        tocWait = false;
+        var now = null;
+        tocLinks.forEach(function (a) { var h = document.getElementById(a.hash.slice(1)); if (h && h.getBoundingClientRect().top < 160) now = a; });
+        tocLinks.forEach(function (a) { if (a === now) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+      };
+      addEventListener("scroll", function () { if (!tocWait) { tocWait = true; requestAnimationFrame(tocMark); } }, { passive: true });
+      tocMark();
+    }
     window.qhReveal();
   });
 
