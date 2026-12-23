@@ -1020,7 +1020,7 @@ body.blog .s-foot{background:var(--surface-2)}
 .b-author .cta{grid-column:2;display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
 @media (max-width:640px){.prose{font-size:18.5px}.b-head .sub{font-size:19px}.b-author{grid-template-columns:56px minmax(0,1fr)}.b-author img{width:56px;height:56px}}
 
-/* table of contents: in the right margin on wide screens, a box under the cover on small ones */
+/* table of contents: in the left margin on wide screens, a box under the cover on small ones */
 article.b-col{position:relative}
 .b-toc{display:none}
 .b-toc ol,.b-toc-sm ol{list-style:none;margin:0;padding:0}
@@ -1032,7 +1032,7 @@ article.b-col{position:relative}
 .b-toc-sm a{padding:9px 0;border-top:1px solid var(--line)}
 @media (min-width:1220px){
   .b-toc-sm{display:none}
-  .b-toc{display:block;position:absolute;top:0;bottom:0;left:calc(100% + 16px);width:200px}
+  .b-toc{display:block;position:absolute;top:0;bottom:0;right:calc(100% + 16px);width:200px}
   .b-toc-in{position:sticky;top:96px;margin-top:44px;max-height:calc(100vh - 190px);overflow-y:auto;font:500 14px/1.4 var(--body)}
   .b-toc b{display:block;font-weight:600;margin-bottom:10px;color:var(--ink)}
   .b-toc a{padding:6px 0 6px 14px;border-left:2px solid var(--line-2)}
