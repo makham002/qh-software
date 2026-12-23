@@ -6,7 +6,14 @@
   <atom:link href="https://qazisoft.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Simple, tested guides on Claude Code skills, plugins and tools, and building real websites with Claude.</description>
   <language>en</language>
-  <lastBuildDate>Tue, 22 Dec 2026 12:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Wed, 23 Dec 2026 12:00:00 +0000</lastBuildDate>
+  <item>
+    <title>Claude Opus 5.6 for beginners: everything it can do</title>
+    <link>https://qazisoft.com/blog/claude-opus-5-6-guide/</link>
+    <guid isPermaLink="true">https://qazisoft.com/blog/claude-opus-5-6-guide/</guid>
+    <pubDate>Wed, 23 Dec 2026 12:00:00 +0000</pubDate>
+    <description>What is Claude Opus 5.6, is it free, and how do you use it? A beginner&#x27;s guide with 8 things to try, prices, and when Sonnet 5.6 is enough.</description>
+  </item>
   <item>
     <title>How I built a chicken shop website with Claude, mistakes included</title>
     <link>https://qazisoft.com/blog/chicken-shop-website-with-claude/</link>

@@ -644,6 +644,7 @@ const SEARCH_PAGES = [
   ["Books", "/books", "Free PDF books in English and Urdu"],
   ["3D Websites", "/3d-websites", "Ready-made 3D websites: HarkatSites, Stitch Pro and Dostana Shop chicken shop, from $5"],
   ["Blog", "/blog/", "Guides on Claude Code skills, plugins and building websites with Claude"],
+  ["Claude Opus 5.6 for beginners", "/blog/claude-opus-5-6-guide/", "Blog: what's new, 8 things to try, plans and prices, and Opus or Sonnet"],
   ["Make your website look less AI-made", "/blog/claude-code-design-skills/", "Blog: install Hallmark, Unslop and Hairline Claude Code skills on Windows"],
   ["How I built a chicken shop website with Claude", "/blog/chicken-shop-website-with-claude/", "Blog: three days, two designs thrown away, and what I'd do differently"],
   ["10 Claude prompts for a small business website", "/blog/small-business-website-prompts/", "Blog: copy-paste prompts for planning, prices, WhatsApp orders and Google"],
