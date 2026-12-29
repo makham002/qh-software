@@ -1058,3 +1058,6 @@ article.b-col{position:relative}
 .hero-stats b{white-space:nowrap}
 .switcher:empty{min-height:444px}
 @media (max-width:460px){.switcher:empty{min-height:523px}}
+
+.btn.play-btn{background:#0B5C42;color:#fff;border:1px solid #0B5C42}
+.btn.play-btn:hover{background:#08452f}

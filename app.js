@@ -65,6 +65,7 @@ const CATEGORIES = [
         store: "apk",   // "apk" = APK downloads section, "play" = Google Play section (also add playUrl)
         // Newest APK is published automatically by GitHub to the update server (/download/apk)
         download: { href: "/download/apk", id: "tailors-android", label: "Download app (APK)" },
+        playUrl: "https://play.google.com/store/apps/details?id=com.qhsoft.tailors.play",
         tags: ["Android phone", "Urdu interface", "Syncs with Tailors for Windows"],
         desc: "The Tailors shop app on your phone, in Urdu. Speak the measurements while you measure, check an order from anywhere, pay your karegars and send receipts on WhatsApp.",
         features: [
@@ -240,6 +241,7 @@ const appCard = (p, ci, pi) => `
         <div class="actions">
           ${p.price ? `<button class="btn" type="button" data-buy="${ci}:${pi}">Buy now</button>` : ""}
           ${p.site ? `<a class="btn${p.price ? " ghost" : ""}" href="${esc(p.site)}" target="_blank" rel="noopener">Get ${esc(p.name.split(" ")[0])}</a>` : ""}
+          ${p.playUrl ? `<a class="btn play-btn" href="${esc(p.playUrl)}" target="_blank" rel="noopener">▶ Get it on Google Play</a>` : ""}
           ${p.download ? `<a class="btn ghost" href="${esc(p.download.href)}" download>${esc(p.download.label)}</a>` : ""}
           ${p.playUrl ? `<a class="btn ghost" href="${esc(p.playUrl)}" target="_blank" rel="noopener">Get it on Google Play</a>` : ""}
           ${p.trial ? `<a class="btn ghost" href="${esc(p.trial)}" download>Free trial</a>` : ""}
