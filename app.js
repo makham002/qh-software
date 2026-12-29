@@ -141,9 +141,9 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":
 const UPCOMING = [
   /* status: replaces the "Coming soon" badge; img: a picture icon; link: a button */
   { name: "Tailors for Android", slug: "tailors-android-play", platform: "mobile", img: "/img/tailors-android-icon.svg", store: "play",
-    status: "Closed testing", chip: "On Google Play soon",
-    desc: "Tailors is on Google Play in closed testing and opens to everyone soon. You can use it today with the APK download above.",
-    link: { href: "#app-tailors-for-android", label: "Get the APK now" } },
+    status: "Now live", chip: "Free download · Pro inside", playUrl: "https://play.google.com/store/apps/details?id=com.qhsoft.tailors.play",
+    desc: "Tailors is now on Google Play. Install it free from the Play Store; it updates itself through Play. Upgrade to Tailors Pro inside the app.",
+    link: { href: "https://play.google.com/store/apps/details?id=com.qhsoft.tailors.play", label: "Install from Google Play" } },
   { name: "BillBook Lite", platform: "windows", icon: "bill", colors: ["#60A5FA", "#1D4ED8"], filters: ["Business"],
     desc: "Bills and invoices for small shops." },
   { name: "PC Tune-Up Kit", platform: "windows", icon: "tune", colors: ["#F472B6", "#BE185D"], filters: ["Utilities"],
@@ -218,7 +218,7 @@ const dueText = () => new Date(Date.now() + 4 * 864e5).toLocaleDateString("en-GB
 const FEATURES_SHOWN = 5;
 
 const storeBadges = p => p.phone || p.platform === "mobile" ? `<div class="stores">${storeOf(p) === "play"
-  ? `<span class="store play">${icon("play")}<span><small>Get it on</small><b>Google Play</b></span></span>`
+  ? (p.playUrl ? `<a class="store play" href="${esc(p.playUrl)}" target="_blank" rel="noopener">${icon("play")}<span><small>Get it on</small><b>Google Play</b></span></a>` : `<span class="store play">${icon("play")}<span><small>Get it on</small><b>Google Play</b></span></span>`)
   : `<span class="store">${icon("download")}<span><small>Direct</small><b>APK download</b></span></span>`}</div>` : "";
 
 const appCard = (p, ci, pi) => `
@@ -258,7 +258,7 @@ const soonApp = u => `
         <div><h3>${esc(u.name)}</h3><p>${esc(u.desc)}</p></div>
         ${u.platform === "mobile" ? storeBadges(u) : ""}
         <div class="meta"><span class="chip">${esc(u.chip || "In development")}</span>${(u.filters || []).map(f => `<span class="chip">${esc(f)}</span>`).join("")}</div>
-        ${u.link ? `<div class="actions"><a class="btn" href="${esc(u.link.href)}">${esc(u.link.label)}</a></div>` : ""}
+        ${u.link ? `<div class="actions"><a class="btn" href="${esc(u.link.href)}"${/^https?:/.test(u.link.href) ? " target=\"_blank\" rel=\"noopener\"" : ""}>${esc(u.link.label)}</a></div>` : ""}
       </article>`;
 const bookCard = b => `
       <article class="card book reveal" id="book-${slugify(b.title)}">
