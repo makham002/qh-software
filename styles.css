@@ -527,8 +527,7 @@ a.lum:hover,.lum.hov:hover{transform:translateY(-4px);border-color:color-mix(in 
 .b-mob{grid-column:span 2;grid-row:span 2;--c1:#34D399;--c2:#059669}
 .b-custom{grid-column:span 2;--c1:#A78BFA;--c2:#7C3AED}
 .b-pay{grid-column:span 2;--c1:#FCD34D;--c2:#D97706}
-.b-books{grid-column:span 3;--c1:#FBBF24;--c2:#B45309}
-.b-games{grid-column:span 3;--c1:#F472B6;--c2:#DB2777}
+.b-books{grid-column:span 6;--c1:#FBBF24;--c2:#B45309}
 .b-win .shot{margin:6px -26px -26px auto;width:72%;border-radius:12px 0 0 0;border:1px solid var(--line-2);border-bottom:0;border-right:0;box-shadow:0 -10px 40px -20px rgba(0,0,0,.6);transition:transform .3s}
 .b-win:hover .shot{transform:translateY(-4px)}
 .b-win{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);column-gap:10px}
