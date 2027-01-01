@@ -867,7 +867,7 @@ html:root[data-theme="light"] .switcher{background:linear-gradient(160deg,rgba(2
 .foot-follow .soc{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;color:#fff;text-decoration:none;transition:transform .15s ease,opacity .15s ease}
 .foot-follow .soc svg{width:20px;height:20px}
 .foot-follow .soc:hover{transform:translateY(-2px);opacity:.9}
-.soc-fb{background:#1877F2}.soc-wa{background:#25D366}.soc-tt{background:#000;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.soc-fb{background:#1877F2}.soc-yt{background:#F00}.soc-wa{background:#25D366}.soc-tt{background:#000;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
 
 .dl-pc{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
 
@@ -1060,3 +1060,25 @@ article.b-col{position:relative}
 
 .btn.play-btn{background:#0B5C42;color:#fff;border:1px solid #0B5C42}
 .btn.play-btn:hover{background:#08452f}
+
+/* 3D Videos page (/3d-videos): one wide video, then the Shorts */
+.vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.vid{margin:0;padding:0;overflow:hidden}
+.v-wide{grid-column:1/-1}
+.vid-play{position:relative;display:block;overflow:hidden}
+.vid-play img,.vid-frame{display:block;width:100%;height:auto;border:0;object-fit:cover;background:#000}
+.v-wide .vid-play img,.v-wide .vid-frame{aspect-ratio:16/9}
+.v-tall .vid-play img,.v-tall .vid-frame{aspect-ratio:9/16}
+.vid-btn{position:absolute;inset:0;margin:auto;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.62);color:#fff;border:2px solid rgba(255,255,255,.85);transition:transform .15s ease,background .15s ease}
+.vid-btn svg{width:34px;height:34px;margin-left:3px}
+.vid-play:hover .vid-btn,.vid-play:focus-visible .vid-btn{background:#F00;transform:scale(1.06)}
+.vid-play:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.vid figcaption{padding:16px 18px 20px;color:var(--muted);font-size:14px}
+.vid figcaption b{display:block;color:var(--ink);font-family:var(--display);font-size:18px;line-height:1.3;margin-bottom:6px}
+.v-wide figcaption b{font-size:24px}
+.vid-steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:860px){.vid-steps{grid-template-columns:1fr}}
+@media (max-width:640px){.vids{grid-template-columns:1fr 1fr;gap:12px}.v-tall:last-child{grid-column:1/-1;width:calc(50% - 6px);justify-self:center}.vid figcaption{padding:12px 12px 16px}.v-tall figcaption b{font-size:15px}.v-wide figcaption b{font-size:19px}.vid-btn{width:58px;height:58px}}
+@media (prefers-reduced-motion:reduce){.vid-btn{transition:none}}
+/* 8 links since 3D Videos: tighter links and no Ctrl K hint, so the logo keeps its room */
+@media (min-width:1001px){.s-links>a{padding-inline:9px}.s-nav .brand{flex-shrink:0}.search-btn kbd{display:none}}

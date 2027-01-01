@@ -645,6 +645,7 @@ const SEARCH_PAGES = [
   ["Mobile apps", "/mobile", "APK downloads and Google Play"],
   ["Books", "/books", "PDF books in English and Urdu"],
   ["3D Websites", "/3d-websites", "Ready-made 3D websites: HarkatSites, Stitch Pro and Dostana Shop chicken shop, from $5"],
+  ["3D Videos", "/3d-videos", "Watch our 3D videos and order a custom one for your brand"],
   ["Blog", "/blog/", "Guides on Claude Code skills, plugins and building websites with Claude"],
   ["Claude Opus 5.6 for beginners", "/blog/claude-opus-5-6-guide/", "Blog: what's new, 8 things to try, plans and prices, and Opus or Sonnet"],
   ["Make your website look less AI-made", "/blog/claude-code-design-skills/", "Blog: install Hallmark, Unslop and Hairline Claude Code skills on Windows"],

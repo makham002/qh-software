@@ -83,6 +83,21 @@
         segs.forEach(function (a) { var el = document.querySelector(a.getAttribute("href")); if (el) so.observe(el); });
       }
     }
+    /* 3D Videos page: the YouTube player loads only when play is pressed */
+    document.querySelectorAll("[data-yt]").forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        var f = document.createElement("iframe");
+        f.src = "https://www.youtube-nocookie.com/embed/" + a.getAttribute("data-yt") + "?autoplay=1&rel=0&playsinline=1";
+        f.title = a.getAttribute("data-title");
+        f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+        f.allowFullscreen = true;
+        f.className = "vid-frame";
+        a.replaceWith(f);
+        f.focus();
+      });
+    });
     /* blog before/after pictures: the range input moves the line */
     document.querySelectorAll("[data-ba]").forEach(function (v) {
       var r = v.querySelector("input");
