@@ -6,6 +6,7 @@ Static website, hosted on Cloudflare Pages. No server, no database, no build ste
 - Pages (one HTML file each, served without `.html`, e.g. qazisoft.com/windows):
   `index.html` (home), `windows.html`, `mobile.html` (APK downloads + Google Play),
   `books.html`, `how-to-buy.html` (steps, payment numbers, license help, FAQ),
+  `3d-videos.html` (YouTube videos; the player loads only after play is pressed),
   `about.html`, `contact.html`.
 - `blog/` – the blog at qazisoft.com/blog/. `blog/index.html` lists the posts, each post
   is a folder with its own `index.html` (e.g. `blog/claude-code-design-skills/`), and
