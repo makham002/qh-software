@@ -98,6 +98,12 @@
         f.focus();
       });
     });
+    /* 3D Videos page: hide the floating WhatsApp button while the sample video
+       is on screen, so it never covers the video controls */
+    var sample = document.querySelector("[data-sample-video]");
+    if (sample && "IntersectionObserver" in window) {
+      new IntersectionObserver(function (en) { document.body.classList.toggle("sample-in-view", en[en.length - 1].isIntersecting); }).observe(sample);
+    }
     /* blog before/after pictures: the range input moves the line */
     document.querySelectorAll("[data-ba]").forEach(function (v) {
       var r = v.querySelector("input");

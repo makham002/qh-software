@@ -1082,3 +1082,17 @@ article.b-col{position:relative}
 @media (prefers-reduced-motion:reduce){.vid-btn{transition:none}}
 /* 8 links since 3D Videos: tighter links and no Ctrl K hint, so the logo keeps its room */
 @media (min-width:1001px){.s-links>a{padding-inline:9px}.s-nav .brand{flex-shrink:0}.search-btn kbd{display:none}}
+
+/* 3D Videos page: product sample. The width follows the screen height, so the whole 9:16 video fits under the header */
+.sample{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px 64px;align-items:center}
+.sample .sec-head{margin-bottom:14px}
+.sample .row-cta{margin-top:24px}
+.sample-note{max-width:52ch}
+.sample-video{display:block;aspect-ratio:9/16;height:auto;width:min(400px,calc((100vh - 110px)*.5625));width:min(400px,calc((100svh - 110px)*.5625));min-width:180px;margin-right:clamp(0px,6vw,90px);border-radius:20px;border:1px solid var(--line);background:#000;box-shadow:var(--shadow)}
+.sample-video:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.vids-cta{margin-top:26px}
+.sample-in-view .wa-pill{visibility:hidden}
+@media (max-width:860px){.sample{grid-template-columns:minmax(0,1fr)}.sample-video{max-width:100%;margin:0 auto}}
+/* home page: 3D product videos card */
+.b-videos{grid-column:span 6;--c1:#F472B6;--c2:#BE185D}
+@media (min-width:621px) and (max-width:980px){.bento>.b-videos{grid-column:span 2!important}}
